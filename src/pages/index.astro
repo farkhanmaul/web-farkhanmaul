@@ -22,6 +22,7 @@ const canonical = new URL('/', Astro.site);
         background: #ffffff;
         color: #111111;
         font-family: system-ui, -apple-system, sans-serif;
+        line-height: 1.5;
       }
       main {
         min-height: 100%;
@@ -32,14 +33,27 @@ const canonical = new URL('/', Astro.site);
       }
       h1 {
         margin: 0 0 8px;
-        font-size: 1.5rem;
+        font-size: clamp(1.35rem, 3vw, 1.75rem);
         font-weight: 600;
         letter-spacing: -0.02em;
       }
       p {
         margin: 0;
-        font-size: 0.95rem;
+        font-size: clamp(0.92rem, 2vw, 1rem);
         color: #555555;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      @media print {
+        body {
+          background: #ffffff;
+          color: #000000;
+        }
       }
     </style>
   </head>

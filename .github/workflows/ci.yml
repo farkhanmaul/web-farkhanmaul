@@ -13,16 +13,23 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-          cache: 'npm'
+          node-version-file: .nvmrc
+          cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Astro type check
+        run: npm run check
+      - name: Build static site
+        run: npm run build
       - name: Check performance budgets
         run: node scripts/check-budget.mjs
+      - name: Validate HTML, SEO metadata, alt-text & internal links
+        run: node scripts/check-site.mjs
+      - name: Dependency audit (summary)
+        run: npm audit --omit=dev || true
       - name: Run Lighthouse CI
         run: npx --yes @lhci/cli@0.15.x autorun
 
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy production to Cloudflare Pages (main only)
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -33,4 +40,17 @@ jobs:
               npx --yes wrangler@4 pages deploy dist --project-name=farkhanmaul-web --branch=main
           else
             echo "Cloudflare secrets not configured in GitHub Actions; skipping auto-deploy (build & audit verified)."
+          fi
+
+      - name: Deploy preview to Cloudflare Pages (Pull Requests)
+        if: github.event_name == 'pull_request'
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$CF_TOKEN" ] && [ -n "$CF_ACCOUNT" ]; then
+            CLOUDFLARE_API_TOKEN="$CF_TOKEN" CLOUDFLARE_ACCOUNT_ID="$CF_ACCOUNT" \
+              npx --yes wrangler@4 pages deploy dist --project-name=farkhanmaul-web --branch="${GITHUB_HEAD_REF}"
+          else
+            echo "Cloudflare secrets not configured; skipping PR preview deploy."
           fi
