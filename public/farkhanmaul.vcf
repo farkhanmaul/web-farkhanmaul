@@ -1,11 +1,10 @@
 BEGIN:VCARD
 VERSION:3.0
 N:Maulana;Muhammad Farkhan;;;
-FN:Muhammad Farkhan Maulana
-ORG:PT. Mitra Mandiri Informatika
-TITLE:Full Stack Developer
+FN:Farkhan Maulana
+TITLE:Software Engineer | Tech-Business Hybrid | Enterprise Systems
 EMAIL;TYPE=INTERNET:farkhanmaul25@gmail.com
 URL:https://farkhanmaul.id
-ADR;TYPE=WORK:;;Jakarta;;;Indonesia
-NOTE:Full Stack Developer specializing in enterprise banking and e-procurement systems. LinkedIn: https://www.linkedin.com/in/farkhanmaul/ | GitHub: https://github.com/farkhanmaul
+ADR;TYPE=WORK:;;Jakarta Metropolitan Area;;;Indonesia
+NOTE:LinkedIn: https://www.linkedin.com/in/farkhanmaul/ | GitHub: https://github.com/farkhanmaul | Instagram: https://www.instagram.com/farkhanmaul/
 END:VCARD
