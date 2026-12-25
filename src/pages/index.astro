@@ -141,10 +141,10 @@ const education = [
 
 const projects = [
   {
-    name: 'Urat Nadi',
-    meta: 'uratnadi.id · Static Web App',
-    desc: 'Personal training dashboard, body composition tracking, progress grid, and integrated CrossFit/Hyrox reference guide.',
-    url: 'https://uratnadi.id',
+    name: 'GymLog & Fitness Reference',
+    meta: 'GitHub · Static Web App',
+    desc: 'Personal training dashboard, body composition tracking, progress grid, and integrated CrossFit/Hyrox movement & nutrition reference guide.',
+    url: 'https://github.com/farkhanmaul/gymlog',
   },
   {
     name: 'Balung Pisah Audit Notes',
@@ -184,6 +184,7 @@ const skills = [
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="canonical" href={canonical} />
 
     <meta property="og:type" content="profile" />
@@ -194,12 +195,17 @@ const skills = [
       content="Full Stack Developer in Jakarta with 2 years of experience in enterprise banking and e-procurement systems (Spring Boot, Angular, Node.js, SQL)."
     />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://farkhanmaul.id/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Muhammad Farkhan Maulana — Full Stack Developer (farkhanmaul.id)" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Muhammad Farkhan Maulana — Full Stack Developer" />
     <meta
       name="twitter:description"
       content="Full Stack Developer in Jakarta specializing in enterprise banking and e-procurement systems."
     />
+    <meta name="twitter:image" content="https://farkhanmaul.id/og-image.png" />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 
@@ -680,6 +686,8 @@ const skills = [
           <a href="https://github.com/farkhanmaul" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://x.com/farkhanmaul" target="_blank" rel="noopener noreferrer">X</a>
           <a href="https://developers.google.com/profile/u/102081039922458329998" target="_blank" rel="noopener noreferrer">Google Dev</a>
+          <a href="/farkhanmaul.vcf" download="Muhammad-Farkhan-Maulana.vcf">Save Contact (.vcf)</a>
+          <a href="/qr.svg" target="_blank" rel="noopener noreferrer">QR Code</a>
         </div>
       </section>
 

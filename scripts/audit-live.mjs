@@ -29,8 +29,19 @@ for (const h of requiredHeaders) {
   if (!home.headers.get(h)) errors.push(`GET / missing security header: ${h}`);
 }
 
-// 2. Technical endpoints
-for (const p of ['/robots.txt', '/sitemap-index.xml', '/sitemap-0.xml', '/.well-known/security.txt']) {
+// 2. Technical & asset endpoints
+for (const p of [
+  '/robots.txt',
+  '/sitemap-index.xml',
+  '/sitemap-0.xml',
+  '/.well-known/security.txt',
+  '/favicon.svg',
+  '/favicon.ico',
+  '/apple-touch-icon.png',
+  '/og-image.png',
+  '/farkhanmaul.vcf',
+  '/qr.svg',
+]) {
   const r = await check(`${ORIGIN}${p}`);
   if (r.status !== 200) errors.push(`GET ${p} expected 200, got ${r.status}`);
 }
