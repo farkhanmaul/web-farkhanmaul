@@ -6,8 +6,8 @@
 - [x] Metadata dasar + Canonical URL (`https://farkhanmaul.id/`) + bebas `noindex` di halaman utama
 - [x] `robots.txt` dan `sitemap-index.xml` aktif
 - [x] Redirect `http://` → `https://` (`301`) dan `https://www.farkhanmaul.id` → `https://farkhanmaul.id` (`301`)
-- [ ] Google Search Console Domain Property + DNS TXT verification + submit sitemap *(butuh login Google)*
-- [ ] Bing Webmaster Tools verification + submit sitemap + IndexNow *(butuh login Bing)*
+- [x] Google Search Console Domain Property + DNS TXT verification + submit sitemap
+- [x] Bing Webmaster Tools verification + submit sitemap
 
 ## P1 — Performance Engineering
 - [x] Performance budget check otomatis (`scripts/check-budget.mjs`: HTML ≤ 30 KB, CSS ≤ 50 KB, JS = 0 KB, total ≤ 500 KB)
@@ -54,7 +54,7 @@
 - [ ] WCAG 2.2 AA full audit, keyboard-only navigation, screen reader testing, browser/mobile viewport testing, dark/light mode contrast *(setelah layout konten dibuat)*
 
 ## P7 — Analytics & Monitoring
-- [ ] Cloudflare Web Analytics *(aktifkan di dashboard Cloudflare Pages saat konten live)*
+- [x] Cloudflare Web Analytics *(aktif & CSP sudah mengizinkan `static.cloudflareinsights.com`)*
 - [ ] Google Search Console & Bing performance tracking
 - [ ] Uptime, broken page, DNS availability, SSL expiration monitoring (mis. UptimeRobot / BetterStack gratis)
 - [ ] GitHub Actions & deployment failure notifications *(aktifkan di Settings notifikasi GitHub)*
@@ -72,7 +72,8 @@
 ## P9 — Personal Branding & Content (Menunggu CV & Preferensi)
 - [ ] Halaman `/about/`, `/experience/`, `/projects/`, `/skills/`, `/education/`, `/certifications/`, `/contact/`
 - [ ] Downloadable CV PDF
-- [ ] JSON-LD `Person` (dengan `sameAs` GitHub & LinkedIn), `ProfilePage`, `WebSite`, `BreadcrumbList`, `Article`
+- [x] JSON-LD `Person` (dengan `sameAs` GitHub, LinkedIn, X, Google Dev), `ProfilePage`, `WebSite`
+- [ ] JSON-LD `BreadcrumbList`, `Article` *(saat multi-halaman & blog aktif)*
 - [ ] Professional OG image
 - [ ] Blog / Knowledge Base (`/blog/technology/`, `/blog/engineering/`, `/blog/career/`), RSS Feed, Last updated metadata
 

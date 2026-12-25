@@ -1,5 +1,102 @@
 ---
-const canonical = new URL('/', Astro.site);
+const canonical = new URL('/', Astro.site).toString();
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${canonical}#website`,
+      url: canonical,
+      name: 'Farkhan Maulana',
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${canonical}#profile`,
+      url: canonical,
+      name: 'Farkhan Maulana — Full Stack Developer',
+      isPartOf: { '@id': `${canonical}#website` },
+      mainEntity: { '@id': `${canonical}#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${canonical}#person`,
+      name: 'Farkhan Maulana',
+      alternateName: ['Muhammad Farkhan Maulana', 'farkhanmaul'],
+      url: canonical,
+      jobTitle: 'Full Stack Developer',
+      description:
+        'Full Stack Developer based in Jakarta, Indonesia, specializing in enterprise applications, backend systems, and web performance.',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Jakarta',
+        addressCountry: 'ID',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Universitas Ahmad Dahlan',
+      },
+      knowsAbout: [
+        'Java',
+        'Spring Boot',
+        'JavaScript',
+        'TypeScript',
+        'Node.js',
+        'Express.js',
+        'Angular',
+        'React',
+        'PostgreSQL',
+        'MySQL',
+        'Oracle Database',
+        'SQL Server',
+        'Docker',
+        'Google Cloud',
+      ],
+      sameAs: [
+        'https://github.com/farkhanmaul',
+        'https://www.linkedin.com/in/farkhanmaul/',
+        'https://x.com/farkhanmaul',
+        'https://developers.google.com/profile/u/102081039922458329998',
+      ],
+    },
+  ],
+};
+
+const skills = [
+  { group: 'Languages', items: 'Java, JavaScript, TypeScript, HTML5, CSS3' },
+  { group: 'Backend & Frameworks', items: 'Spring Boot, Node.js, Express.js, Angular, React, Astro' },
+  { group: 'Databases', items: 'PostgreSQL, MySQL, Oracle, SQL Server' },
+  { group: 'Tools & Cloud', items: 'Docker, Git, Swagger, Google Cloud, Cloudflare Pages' },
+];
+
+const projects = [
+  {
+    name: 'Urat Nadi',
+    meta: 'uratnadi.id · Static Web App',
+    desc: 'Personal training dashboard, body composition tracker, progress grid, and integrated CrossFit/Hyrox movement & nutrition guide.',
+    url: 'https://uratnadi.id',
+  },
+  {
+    name: 'Balung Pisah Audit Notes',
+    meta: 'GitHub · Security & Architecture',
+    desc: 'Public architecture analysis, LLM gateway security audit, and governance notes for the Balung Pisah civic platform.',
+    url: 'https://github.com/farkhanmaul/note-balungpisah',
+  },
+  {
+    name: 'MovieHanz Portal',
+    meta: 'React · TMDb API',
+    desc: 'Web application for browsing movies and TV shows integrated with the TMDb API.',
+    url: 'https://farkhanmaul.github.io/vibe-movie-db/',
+  },
+];
+
+const achievements = [
+  { title: 'B.Sc. in Informatics Engineering — Universitas Ahmad Dahlan', meta: '2024 · GPA 3.88 / 4.00' },
+  { title: 'Bangkit Academy Graduate (Google, GoTo, Traveloka)', meta: '2023 · Cloud Computing' },
+  { title: 'Laboratory Assistant — Informatics Logic & Basic Computer Systems', meta: 'Universitas Ahmad Dahlan' },
+  { title: 'Google Cloud Mentor — Computing Foundations', meta: 'Mentorship Program' },
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -7,39 +104,121 @@ const canonical = new URL('/', Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <title>farkhanmaul.id</title>
-    <meta name="description" content="Personal website of Farkhan Maul — currently under construction." />
+    <title>Farkhan Maulana — Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Farkhan Maulana — Full Stack Developer based in Jakarta, Indonesia. Enterprise applications, Java/Spring Boot, Node.js, TypeScript, and web systems."
+    />
     <link rel="icon" href="data:," />
     <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Farkhan Maulana — Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Full Stack Developer based in Jakarta, Indonesia specializing in enterprise applications, backend systems, and web performance."
+    />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Farkhan Maulana — Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Full Stack Developer based in Jakarta, Indonesia specializing in enterprise applications and scalable web systems."
+    />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
     <style>
       * {
         box-sizing: border-box;
       }
-      html,
       body {
-        height: 100%;
         margin: 0;
         background: #ffffff;
         color: #111111;
-        font-family: system-ui, -apple-system, sans-serif;
-        line-height: 1.5;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
       }
       main {
-        min-height: 100%;
-        display: grid;
-        place-items: center;
-        padding: 24px;
-        text-align: center;
+        max-width: 680px;
+        margin: 0 auto;
+        padding: clamp(28px, 6vw, 64px) 20px;
+      }
+      header {
+        margin-bottom: 36px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #e5e5e5;
       }
       h1 {
-        margin: 0 0 8px;
-        font-size: clamp(1.35rem, 3vw, 1.75rem);
-        font-weight: 600;
-        letter-spacing: -0.02em;
+        margin: 0 0 6px;
+        font-size: clamp(1.6rem, 4vw, 2rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
       }
-      p {
+      .subtitle {
+        margin: 0 0 12px;
+        color: #444444;
+        font-size: 1rem;
+      }
+      .summary {
+        margin: 0 0 16px;
+        color: #333333;
+        font-size: 0.95rem;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 16px;
+        font-size: 0.9rem;
+      }
+      a {
+        color: #111111;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 2px solid #111111;
+        outline-offset: 2px;
+      }
+      section {
+        margin-bottom: 32px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #555555;
+      }
+      ul {
         margin: 0;
-        font-size: clamp(0.92rem, 2vw, 1rem);
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 14px;
+      }
+      li p {
+        margin: 2px 0 0;
+        font-size: 0.92rem;
+        color: #444444;
+      }
+      .row-title {
+        font-weight: 600;
+        font-size: 0.96rem;
+      }
+      .meta {
+        font-size: 0.85rem;
+        color: #555555;
+      }
+      .note {
+        margin: 0;
+        font-size: 0.92rem;
+        color: #444444;
+      }
+      footer {
+        margin-top: 40px;
+        padding-top: 16px;
+        border-top: 1px solid #e5e5e5;
+        font-size: 0.85rem;
         color: #555555;
       }
       @media (prefers-reduced-motion: reduce) {
@@ -51,18 +230,85 @@ const canonical = new URL('/', Astro.site);
       }
       @media print {
         body {
-          background: #ffffff;
           color: #000000;
+          background: #ffffff;
+        }
+        main {
+          padding: 0;
+          max-width: none;
         }
       }
     </style>
   </head>
   <body>
     <main>
-      <div>
-        <h1>farkhanmaul.id</h1>
-        <p>This site is currently under construction.</p>
-      </div>
+      <header>
+        <h1>Farkhan Maulana</h1>
+        <p class="subtitle">Full Stack Developer · Jakarta, Indonesia</p>
+        <p class="summary">
+          Full Stack Developer specializing in enterprise applications, turning business requirements into
+          scalable, maintainable, and fast software systems.
+        </p>
+        <nav class="links" aria-label="Profile links">
+          <a href="https://www.linkedin.com/in/farkhanmaul/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/farkhanmaul" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://x.com/farkhanmaul" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://developers.google.com/profile/u/102081039922458329998" target="_blank" rel="noopener noreferrer">Google Dev</a>
+          <a href="mailto:farkhanmaul25@gmail.com">Email</a>
+        </nav>
+      </header>
+
+      <section aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <p class="note">
+          2+ years building enterprise full-stack applications. Complete role timeline is available on
+          <a href="https://www.linkedin.com/in/farkhanmaul/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          (detailed breakdown coming soon).
+        </p>
+      </section>
+
+      <section aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Technical Skills</h2>
+        <ul>
+          {skills.map((s) => (
+            <li>
+              <div class="row-title">{s.group}</div>
+              <p>{s.items}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Selected Projects</h2>
+        <ul>
+          {projects.map((p) => (
+            <li>
+              <div class="row-title">
+                <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a>
+              </div>
+              <div class="meta">{p.meta}</div>
+              <p>{p.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="education-heading">
+        <h2 id="education-heading">Education &amp; Achievements</h2>
+        <ul>
+          {achievements.map((a) => (
+            <li>
+              <div class="row-title">{a.title}</div>
+              <div class="meta">{a.meta}</div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <footer>
+        <span>© 2026 Farkhan Maulana · farkhanmaul.id</span>
+      </footer>
     </main>
   </body>
 </html>
