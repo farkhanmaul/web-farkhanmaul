@@ -2,12 +2,12 @@
 > **Target:** 2027 · **Scope:** Single-Page Personal CV
 
 ## 1. Content & Personal Branding
-- [ ] Finalisasi struktur konten CV: Profile, Experience, Projects, Skills, Education, Contact *(Profile, Skills, Projects, Education awal sudah ada; menunggu detail Experience & Contact final)*
-- [ ] Optimalkan copywriting, positioning, dan hierarki informasi
-- [x] Tambahkan tautan GitHub, LinkedIn, dan kontak profesional *(tautan awal sudah terpasang, siap disesuaikan)*
-- [ ] Pastikan seluruh klaim pengalaman dan kompetensi terverifikasi *(menunggu CV asli/PDF)*
-- [ ] Sediakan CV PDF yang konsisten dengan versi website
-- [ ] Optimalkan konten untuk pencarian nama pribadi (Personal Entity SEO)
+- [x] Finalisasi struktur konten CV: Profile, Experience, Projects, Skills, Education, Contact
+- [x] Optimalkan copywriting, positioning, dan hierarki informasi
+- [x] Tambahkan tautan GitHub, LinkedIn, dan kontak profesional
+- [x] Pastikan seluruh klaim pengalaman dan kompetensi terverifikasi *(sesuai CV asli: MMI, BNI, EMTEK/ACA, UAD, Bangkit)*
+- [ ] Sediakan CV PDF yang konsisten dengan versi website *(tombol Download CV PDF + zero-JS popup aktif, tinggal ganti ke link Google Drive saat file siap)*
+- [x] Optimalkan konten untuk pencarian nama pribadi (Personal Entity SEO + JSON-LD `worksFor`, `alumniOf`, `knowsAbout`, `sameAs`)
 
 ## 2. Visual & Accessibility
 - [ ] Finalisasi design system: typography, spacing, colors, layout
@@ -26,7 +26,7 @@
 ## 4. SEO & Structured Data
 - [x] Finalisasi metadata, canonical, dan Open Graph *(dasar sudah aktif; tambahkan OG image bila diperlukan)*
 - [x] Implementasikan JSON-LD `Person`, `ProfilePage`, dan `WebSite`
-- [ ] Validasi konsistensi structured data dengan konten aktual *(sinkronkan lagi setelah detail Experience & CV final)*
+- [x] Validasi konsistensi structured data dengan konten aktual *(JSON-LD 100% sinkron dengan CV)*
 - [x] Optimalkan internal/external profile links (`sameAs` + link profil resmi)
 - [ ] Audit indexing dan search appearance melalui Search Console *(pantau setelah submit `sitemap-index.xml` & konten final)*
 

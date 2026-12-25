@@ -8,54 +8,68 @@ const personSchema = {
       '@type': 'WebSite',
       '@id': `${canonical}#website`,
       url: canonical,
-      name: 'Farkhan Maulana',
+      name: 'Muhammad Farkhan Maulana',
       inLanguage: 'en',
     },
     {
       '@type': 'ProfilePage',
       '@id': `${canonical}#profile`,
       url: canonical,
-      name: 'Farkhan Maulana — Full Stack Developer',
+      name: 'Muhammad Farkhan Maulana — Full Stack Developer',
       isPartOf: { '@id': `${canonical}#website` },
       mainEntity: { '@id': `${canonical}#person` },
     },
     {
       '@type': 'Person',
       '@id': `${canonical}#person`,
-      name: 'Farkhan Maulana',
-      alternateName: ['Muhammad Farkhan Maulana', 'farkhanmaul'],
+      name: 'Muhammad Farkhan Maulana',
+      alternateName: ['Farkhan Maulana', 'farkhanmaul'],
       url: canonical,
       jobTitle: 'Full Stack Developer',
       description:
-        'Full Stack Developer based in Jakarta, Indonesia, specializing in enterprise applications, backend systems, and web performance.',
+        'Full Stack Developer based in Jakarta, Indonesia with 2 years of experience in enterprise banking and e-procurement systems using Spring Boot, Angular, Node.js, and SQL databases.',
+      email: 'mailto:farkhanmaul25@gmail.com',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Jakarta',
         addressCountry: 'ID',
       },
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: 'Universitas Ahmad Dahlan',
+      worksFor: {
+        '@type': 'Organization',
+        name: 'PT. Mitra Mandiri Informatika',
       },
+      alumniOf: [
+        {
+          '@type': 'CollegeOrUniversity',
+          name: 'Universitas Ahmad Dahlan',
+        },
+        {
+          '@type': 'EducationalOrganization',
+          name: 'Bangkit Academy',
+        },
+      ],
       knowsAbout: [
         'Java',
-        'Spring Boot',
         'JavaScript',
-        'TypeScript',
-        'Node.js',
-        'Express.js',
+        'Spring Boot',
         'Angular',
-        'React',
-        'PostgreSQL',
-        'MySQL',
-        'Oracle Database',
+        'Node.js',
+        'REST API',
+        'Microservices',
         'SQL Server',
+        'PostgreSQL',
+        'Oracle Database',
+        'MySQL',
         'Docker',
-        'Google Cloud',
+        'Swagger',
+        'Requirement Analysis',
+        'Change Request Handling',
+        'System Impact Assessment',
+        'Agile Scrum',
       ],
       sameAs: [
-        'https://github.com/farkhanmaul',
         'https://www.linkedin.com/in/farkhanmaul/',
+        'https://github.com/farkhanmaul',
         'https://x.com/farkhanmaul',
         'https://developers.google.com/profile/u/102081039922458329998',
       ],
@@ -63,39 +77,98 @@ const personSchema = {
   ],
 };
 
-const skills = [
-  { group: 'Languages', items: 'Java, JavaScript, TypeScript, HTML5, CSS3' },
-  { group: 'Backend & Frameworks', items: 'Spring Boot, Node.js, Express.js, Angular, React, Astro' },
-  { group: 'Databases', items: 'PostgreSQL, MySQL, Oracle, SQL Server' },
-  { group: 'Tools & Cloud', items: 'Docker, Git, Swagger, Google Cloud, Cloudflare Pages' },
+const experiences = [
+  {
+    company: 'PT. Mitra Mandiri Informatika',
+    role: 'Full Stack Developer — Full Time',
+    location: 'Jakarta, ID',
+    period: 'Jul 2025 – Present',
+    bullets: [
+      'Contributed to the development and enhancement of an enterprise-level e-Procurement system deployed across multiple corporate clients.',
+      'Translated Change Requests (CR) into controlled system modifications, conducting cross-module impact analysis within a monolithic architecture (1,000+ tables).',
+      'Collaborated with business users and QA teams during SIT and UAT cycles, resolving defects and supporting structured production releases.',
+      'Implemented backend and frontend enhancements using Spring Boot and Angular, integrating with SQL Server and PostgreSQL to maintain data integrity and performance.',
+    ],
+  },
+  {
+    company: 'PT. Bank Negara Indonesia (BNI)',
+    role: 'Junior Software Developer — Full Time',
+    location: 'Jakarta, ID',
+    period: 'Nov 2024 – Aug 2025',
+    bullets: [
+      'Contributed to the Retail Productive Banking system within a microservices-based architecture under the Retail Enablers Digital Delivery (RDL) Division.',
+      'Designed and implemented RESTful APIs using Spring Boot, integrating with Oracle and PostgreSQL to support retail lending operations.',
+      'Translated business requirements into technical solutions, optimizing database procedures and aligning system behavior with lending process rules.',
+      'Worked within Agile SDLC (Scrum), collaborating with Business Analysts and cross-functional teams while utilizing Jira, Swagger, and Docker for development and deployment workflows.',
+    ],
+  },
+  {
+    company: 'PT. Elang Mahkota Teknologi (EMTEK)',
+    role: 'Software Developer — Internship',
+    location: 'Jakarta, ID',
+    period: 'Aug 2023 – Dec 2023',
+    bullets: [
+      'Contributed to the development of an internal HRIS at PT Abhimata Citra Abadi (EMTEK Group) to support employee administration processes.',
+      'Developed 40+ REST controller endpoints using Node.js and Express.js within an MVC architecture backed by MySQL.',
+      'Implemented backend modules for attendance, room booking, claims, and leave management aligned with HR operational workflows.',
+      'Conducted bi-weekly requirement validation sessions with the Head of HR to ensure functional alignment and secure system implementation.',
+    ],
+  },
+];
+
+const education = [
+  {
+    institution: 'Universitas Ahmad Dahlan',
+    program: 'Bachelor of Computer Science',
+    location: 'Yogyakarta, ID',
+    period: 'Sep 2020 – Sep 2024',
+    bullets: [
+      'Graduated with GPA 3.88 / 4.00.',
+      'Laboratory Assistant (Informatics Logic & Basic Computer Systems); Mentor — Google Cloud Computing Foundations; Student Executive Board — Communication & Information Department.',
+    ],
+  },
+  {
+    institution: 'Bangkit Academy',
+    program: 'Cloud Computing Cohort (led by Google, Gojek & Traveloka)',
+    location: 'Yogyakarta, ID',
+    period: 'Feb 2023 – Jul 2023',
+    bullets: [
+      'Completed intensive cloud and backend development program covering API development and cloud deployment fundamentals.',
+      'Developed and deployed backend services for the "Freshcan" mobile application as Capstone Project using Google Cloud Platform.',
+    ],
+  },
 ];
 
 const projects = [
   {
     name: 'Urat Nadi',
     meta: 'uratnadi.id · Static Web App',
-    desc: 'Personal training dashboard, body composition tracker, progress grid, and integrated CrossFit/Hyrox movement & nutrition guide.',
+    desc: 'Personal training dashboard, body composition tracking, progress grid, and integrated CrossFit/Hyrox reference guide.',
     url: 'https://uratnadi.id',
   },
   {
     name: 'Balung Pisah Audit Notes',
     meta: 'GitHub · Security & Architecture',
-    desc: 'Public architecture analysis, LLM gateway security audit, and governance notes for the Balung Pisah civic platform.',
+    desc: 'Public architecture analysis, LLM gateway security audit, and governance documentation for the Balung Pisah civic platform.',
     url: 'https://github.com/farkhanmaul/note-balungpisah',
   },
   {
-    name: 'MovieHanz Portal',
-    meta: 'React · TMDb API',
-    desc: 'Web application for browsing movies and TV shows integrated with the TMDb API.',
-    url: 'https://farkhanmaul.github.io/vibe-movie-db/',
+    name: 'FreshCan Backend (Bangkit Capstone)',
+    meta: 'GitHub · Node.js & Google Cloud',
+    desc: 'Cloud backend API services built and deployed on Google Cloud Platform for the FreshCan mobile application.',
+    url: 'https://github.com/Freshcan/cc-backend',
   },
 ];
 
-const achievements = [
-  { title: 'B.Sc. in Informatics Engineering — Universitas Ahmad Dahlan', meta: '2024 · GPA 3.88 / 4.00' },
-  { title: 'Bangkit Academy Graduate (Google, GoTo, Traveloka)', meta: '2023 · Cloud Computing' },
-  { title: 'Laboratory Assistant — Informatics Logic & Basic Computer Systems', meta: 'Universitas Ahmad Dahlan' },
-  { title: 'Google Cloud Mentor — Computing Foundations', meta: 'Mentorship Program' },
+const skills = [
+  {
+    group: 'Technical',
+    items: 'Java, JavaScript, Spring Boot, Angular, Node.js, REST API, Microservices, SQL (SQL Server, PostgreSQL, Oracle, MySQL), Docker, Swagger',
+  },
+  {
+    group: 'System & Analysis',
+    items: 'Requirement Analysis, Change Request Handling, System Impact Assessment, UAT/SIT Support, Business Process Understanding (Banking & Procurement), Agile (Scrum, Jira)',
+  },
 ];
 ---
 <!doctype html>
@@ -104,123 +177,346 @@ const achievements = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <title>Farkhan Maulana — Full Stack Developer</title>
+    <title>Muhammad Farkhan Maulana — Full Stack Developer</title>
     <meta
       name="description"
-      content="Farkhan Maulana — Full Stack Developer based in Jakarta, Indonesia. Enterprise applications, Java/Spring Boot, Node.js, TypeScript, and web systems."
+      content="Curriculum Vitae of Muhammad Farkhan Maulana — Full Stack Developer in Jakarta, Indonesia specializing in enterprise banking and e-procurement systems (Spring Boot, Angular, Node.js, SQL)."
     />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="canonical" href={canonical} />
+
     <meta property="og:type" content="profile" />
-    <meta property="og:title" content="Farkhan Maulana — Full Stack Developer" />
+    <meta property="og:site_name" content="farkhanmaul.id" />
+    <meta property="og:title" content="Muhammad Farkhan Maulana — Full Stack Developer" />
     <meta
       property="og:description"
-      content="Full Stack Developer based in Jakarta, Indonesia specializing in enterprise applications, backend systems, and web performance."
+      content="Full Stack Developer in Jakarta with 2 years of experience in enterprise banking and e-procurement systems (Spring Boot, Angular, Node.js, SQL)."
     />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Farkhan Maulana — Full Stack Developer" />
+    <meta name="twitter:title" content="Muhammad Farkhan Maulana — Full Stack Developer" />
     <meta
       name="twitter:description"
-      content="Full Stack Developer based in Jakarta, Indonesia specializing in enterprise applications and scalable web systems."
+      content="Full Stack Developer in Jakarta specializing in enterprise banking and e-procurement systems."
     />
+
     <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
     <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #fafafa;
+        --ink: #111111;
+        --ink-2: #333333;
+        --muted: #555555;
+        --line: #e5e5e5;
+        --line-strong: #111111;
+        --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      }
+
       * {
         box-sizing: border-box;
       }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         margin: 0;
-        background: #ffffff;
-        color: #111111;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
         line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
       }
-      main {
-        max-width: 680px;
+
+      .skip {
+        position: absolute;
+        left: -9999px;
+      }
+
+      .skip:focus {
+        left: 16px;
+        top: 12px;
+        z-index: 100;
+        padding: 8px 12px;
+        background: var(--ink);
+        color: var(--bg);
+        text-decoration: none;
+        font-size: 0.875rem;
+      }
+
+      .top-nav {
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .top-nav-inner {
+        max-width: 760px;
         margin: 0 auto;
-        padding: clamp(28px, 6vw, 64px) 20px;
-      }
-      header {
-        margin-bottom: 36px;
-        padding-bottom: 20px;
-        border-bottom: 1px solid #e5e5e5;
-      }
-      h1 {
-        margin: 0 0 6px;
-        font-size: clamp(1.6rem, 4vw, 2rem);
-        font-weight: 700;
-        letter-spacing: -0.03em;
-        line-height: 1.2;
-      }
-      .subtitle {
-        margin: 0 0 12px;
-        color: #444444;
-        font-size: 1rem;
-      }
-      .summary {
-        margin: 0 0 16px;
-        color: #333333;
-        font-size: 0.95rem;
-      }
-      .links {
+        padding: 10px 20px;
         display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
         flex-wrap: wrap;
-        gap: 6px 16px;
-        font-size: 0.9rem;
       }
-      a {
-        color: #111111;
+
+      .nav-brand {
+        font: 700 0.88rem var(--mono);
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 0.85rem;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        padding: 4px 0;
+      }
+
+      .nav-links a:hover {
+        color: var(--ink);
         text-decoration: underline;
         text-underline-offset: 3px;
       }
-      a:focus-visible {
-        outline: 2px solid #111111;
+
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: clamp(28px, 5vw, 52px) 20px 64px;
+      }
+
+      header.hero {
+        padding-bottom: 24px;
+        margin-bottom: 32px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: clamp(1.65rem, 4vw, 2.15rem);
+        font-weight: 750;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+      }
+
+      .headline {
+        margin: 0 0 14px;
+        font-size: 0.98rem;
+        color: var(--muted);
+      }
+
+      .summary {
+        margin: 0 0 18px;
+        font-size: 0.96rem;
+        color: var(--ink-2);
+        max-width: 68ch;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 16px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 38px;
+        padding: 7px 14px;
+        border-radius: 6px;
+        border: 1px solid var(--line-strong);
+        background: var(--ink);
+        color: var(--bg);
+        font: 600 0.86rem var(--sans);
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .btn:hover {
+        background: #2b2b2b;
+      }
+
+      .btn-ghost {
+        background: var(--bg);
+        color: var(--ink);
+        border-color: #cccccc;
+      }
+
+      .btn-ghost:hover {
+        background: var(--surface);
+        border-color: var(--ink);
+      }
+
+      .inline-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        font-size: 0.9rem;
+      }
+
+      a {
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--ink);
         outline-offset: 2px;
       }
+
       section {
-        margin-bottom: 32px;
+        margin-bottom: 36px;
+        scroll-margin-top: 64px;
       }
+
       h2 {
-        margin: 0 0 12px;
-        font-size: 0.85rem;
-        font-weight: 700;
+        margin: 0 0 16px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--line);
+        font: 700 0.8rem var(--mono);
         text-transform: uppercase;
-        letter-spacing: 0.06em;
-        color: #555555;
+        letter-spacing: 0.08em;
+        color: var(--muted);
       }
-      ul {
+
+      .entries {
+        display: grid;
+        gap: 24px;
+      }
+
+      .entry-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 4px 16px;
+        flex-wrap: wrap;
+      }
+
+      .entry h3 {
+        margin: 0;
+        font-size: 1.02rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+      }
+
+      .entry-sub {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 4px 16px;
+        flex-wrap: wrap;
+        margin-top: 2px;
+        font-size: 0.9rem;
+        color: var(--ink-2);
+      }
+
+      .mono-meta {
+        font: 500 0.8rem var(--mono);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .bullets {
+        margin: 8px 0 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 5px;
+        font-size: 0.93rem;
+        color: var(--ink-2);
+      }
+
+      .simple-list {
         margin: 0;
         padding: 0;
         list-style: none;
         display: grid;
         gap: 14px;
       }
-      li p {
-        margin: 2px 0 0;
-        font-size: 0.92rem;
-        color: #444444;
+
+      .simple-list p {
+        margin: 3px 0 0;
+        font-size: 0.93rem;
+        color: var(--ink-2);
       }
-      .row-title {
-        font-weight: 600;
-        font-size: 0.96rem;
+
+      .contact-line {
+        margin: 0 0 12px;
+        font-size: 0.94rem;
+        color: var(--ink-2);
       }
-      .meta {
-        font-size: 0.85rem;
-        color: #555555;
-      }
-      .note {
-        margin: 0;
-        font-size: 0.92rem;
-        color: #444444;
-      }
+
       footer {
-        margin-top: 40px;
+        margin-top: 44px;
         padding-top: 16px;
-        border-top: 1px solid #e5e5e5;
-        font-size: 0.85rem;
-        color: #555555;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 0.84rem;
+        color: var(--muted);
       }
+
+      /* Native Zero-JS HTML Popover modal for temporary CV PDF notice */
+      #cv-modal {
+        max-width: 440px;
+        width: calc(100% - 32px);
+        margin: auto;
+        padding: 20px 22px;
+        border: 1px solid var(--ink);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--ink);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
+      }
+
+      #cv-modal::backdrop {
+        background: rgba(17, 17, 17, 0.45);
+      }
+
+      #cv-modal h2 {
+        border: 0;
+        padding: 0;
+        margin: 0 0 8px;
+        color: var(--ink);
+        font: 700 1rem var(--sans);
+        text-transform: none;
+        letter-spacing: -0.015em;
+      }
+
+      #cv-modal p {
+        margin: 0 0 12px;
+        font-size: 0.92rem;
+        color: var(--ink-2);
+      }
+
+      .modal-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
       @media (prefers-reduced-motion: reduce) {
         * {
           scroll-behavior: auto !important;
@@ -228,86 +524,168 @@ const achievements = [
           animation: none !important;
         }
       }
+
       @media print {
-        body {
-          color: #000000;
-          background: #ffffff;
+        .top-nav,
+        .btn,
+        #cv-modal,
+        footer {
+          display: none !important;
         }
         main {
-          padding: 0;
           max-width: none;
+          padding: 0;
+        }
+        a {
+          text-decoration: none;
         }
       }
     </style>
   </head>
   <body>
-    <main>
-      <header>
-        <h1>Farkhan Maulana</h1>
-        <p class="subtitle">Full Stack Developer · Jakarta, Indonesia</p>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <nav class="top-nav" aria-label="Section navigation">
+      <div class="top-nav-inner">
+        <a class="nav-brand" href="/">farkhanmaul.id</a>
+        <div class="nav-links">
+          <a href="#experience">Experience</a>
+          <a href="#education">Education</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="content">
+      <header class="hero">
+        <h1>Muhammad Farkhan Maulana</h1>
+        <p class="headline">Full Stack Developer · Enterprise Banking &amp; E-Procurement · Jakarta, Indonesia</p>
         <p class="summary">
-          Full Stack Developer specializing in enterprise applications, turning business requirements into
-          scalable, maintainable, and fast software systems.
+          Technology professional with 2 years of experience in enterprise application environments, including banking
+          and e-procurement systems. Experienced in handling change requests, analyzing system impacts, and
+          collaborating with cross-functional teams to align technical implementation with business requirements.
         </p>
-        <nav class="links" aria-label="Profile links">
-          <a href="https://www.linkedin.com/in/farkhanmaul/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com/farkhanmaul" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://x.com/farkhanmaul" target="_blank" rel="noopener noreferrer">X</a>
-          <a href="https://developers.google.com/profile/u/102081039922458329998" target="_blank" rel="noopener noreferrer">Google Dev</a>
-          <a href="mailto:farkhanmaul25@gmail.com">Email</a>
-        </nav>
+        <div class="hero-actions">
+          <button type="button" class="btn" popovertarget="cv-modal">Download CV (PDF)</button>
+          <div class="inline-links">
+            <a href="mailto:farkhanmaul25@gmail.com">farkhanmaul25@gmail.com</a>
+            <a href="https://www.linkedin.com/in/farkhanmaul/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://github.com/farkhanmaul" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
       </header>
 
-      <section aria-labelledby="experience-heading">
-        <h2 id="experience-heading">Experience</h2>
-        <p class="note">
-          2+ years building enterprise full-stack applications. Complete role timeline is available on
-          <a href="https://www.linkedin.com/in/farkhanmaul/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          (detailed breakdown coming soon).
+      <div id="cv-modal" popover="auto" role="dialog" aria-labelledby="cv-modal-title">
+        <h2 id="cv-modal-title">CV PDF Temporarily Unavailable</h2>
+        <p>
+          The downloadable PDF version is currently being updated. You can save this page directly as a print-ready
+          PDF using your browser (<strong>Ctrl+P / Cmd+P → Save as PDF</strong>), or request the latest file via email.
         </p>
+        <div class="modal-actions">
+          <a class="btn" href="mailto:farkhanmaul25@gmail.com?subject=CV%20Request%20-%20Muhammad%20Farkhan%20Maulana">
+            Request via Email
+          </a>
+          <button type="button" class="btn btn-ghost" popovertarget="cv-modal" popovertargetaction="hide">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <section id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <div class="entries">
+          {experiences.map((exp) => (
+            <article class="entry">
+              <div class="entry-head">
+                <h3>{exp.company}</h3>
+                <span class="mono-meta">{exp.location}</span>
+              </div>
+              <div class="entry-sub">
+                <span>{exp.role}</span>
+                <span class="mono-meta">{exp.period}</span>
+              </div>
+              <ul class="bullets">
+                {exp.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
       </section>
 
-      <section aria-labelledby="skills-heading">
-        <h2 id="skills-heading">Technical Skills</h2>
-        <ul>
+      <section id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">Formal &amp; Non-Formal Education</h2>
+        <div class="entries">
+          {education.map((edu) => (
+            <article class="entry">
+              <div class="entry-head">
+                <h3>{edu.institution}</h3>
+                <span class="mono-meta">{edu.location}</span>
+              </div>
+              <div class="entry-sub">
+                <span>{edu.program}</span>
+                <span class="mono-meta">{edu.period}</span>
+              </div>
+              <ul class="bullets">
+                {edu.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+        <ul class="simple-list">
           {skills.map((s) => (
             <li>
-              <div class="row-title">{s.group}</div>
+              <strong>{s.group}</strong>
               <p>{s.items}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="projects-heading">
+      <section id="projects" aria-labelledby="projects-heading">
         <h2 id="projects-heading">Selected Projects</h2>
-        <ul>
+        <ul class="simple-list">
           {projects.map((p) => (
             <li>
-              <div class="row-title">
-                <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a>
+              <div class="entry-head">
+                <strong>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a>
+                </strong>
+                <span class="mono-meta">{p.meta}</span>
               </div>
-              <div class="meta">{p.meta}</div>
               <p>{p.desc}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="education-heading">
-        <h2 id="education-heading">Education &amp; Achievements</h2>
-        <ul>
-          {achievements.map((a) => (
-            <li>
-              <div class="row-title">{a.title}</div>
-              <div class="meta">{a.meta}</div>
-            </li>
-          ))}
-        </ul>
+      <section id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <p class="contact-line">
+          Based in Jakarta, Indonesia. Open to discussing enterprise backend engineering, full-stack systems, and
+          technical collaborations.
+        </p>
+        <div class="inline-links">
+          <a href="mailto:farkhanmaul25@gmail.com">farkhanmaul25@gmail.com</a>
+          <a href="https://www.linkedin.com/in/farkhanmaul/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/farkhanmaul" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://x.com/farkhanmaul" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://developers.google.com/profile/u/102081039922458329998" target="_blank" rel="noopener noreferrer">Google Dev</a>
+        </div>
       </section>
 
       <footer>
-        <span>© 2026 Farkhan Maulana · farkhanmaul.id</span>
+        <span>© 2026 Muhammad Farkhan Maulana</span>
+        <span class="mono-meta">farkhanmaul.id</span>
       </footer>
     </main>
   </body>
