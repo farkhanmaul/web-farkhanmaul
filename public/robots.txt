@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://farkhanmaul.id/sitemap-index.xml
