@@ -42,6 +42,10 @@ jobs:
             echo "Cloudflare secrets not configured in GitHub Actions; skipping auto-deploy (build & audit verified)."
           fi
 
+      - name: Live Site Audit (redirects, 404, security headers, sitemap)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: node scripts/audit-live.mjs
+
       - name: Deploy preview to Cloudflare Pages (Pull Requests)
         if: github.event_name == 'pull_request'
         env:
