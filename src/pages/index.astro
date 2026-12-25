@@ -15,15 +15,15 @@ const personSchema = {
       '@type': 'ProfilePage',
       '@id': `${canonical}#profile`,
       url: canonical,
-      name: 'Farkhan — Muhammad Farkhan Maulana | Software Engineer & Tech–Business Hybrid',
+      name: 'Farkhan — M. Farkhan Maulana | Software Engineer & Tech–Business Hybrid',
       isPartOf: { '@id': `${canonical}#website` },
       mainEntity: { '@id': `${canonical}#person` },
     },
     {
       '@type': 'Person',
       '@id': `${canonical}#person`,
-      name: 'Muhammad Farkhan Maulana',
-      alternateName: ['Farkhan', 'Farkhan Maulana', 'farkhanmaul'],
+      name: 'M. Farkhan Maulana',
+      alternateName: ['Farkhan', 'Farkhan Maulana', 'Muhammad Farkhan Maulana', 'farkhanmaul'],
       url: canonical,
       jobTitle: 'Software Engineer | Tech–Business Hybrid | Enterprise Systems',
       description:
@@ -111,7 +111,7 @@ const experiences = [
     location: 'Jakarta, ID',
     period: 'Apr 2026 – Present',
     current: true,
-    subOrg: null,
+    placedAt: null,
     bullets: [
       'Processed approximately 400–1,000 SLIK repayment records per week, handling H+3 loan settlement reporting cycles three times weekly to support timely borrower credit status updates.',
       'Extracted, consolidated, and reported weekly lending portfolio metrics, including outstanding loans, TKB (Repayment Success Rate), and other portfolio performance indicators for corporate website updates.',
@@ -127,7 +127,7 @@ const experiences = [
     location: 'Jakarta, ID',
     period: 'Jul 2025 – Apr 2026',
     current: false,
-    subOrg: null,
+    placedAt: null,
     bullets: [
       'Contributed to the development and enhancement of an enterprise-level e-Procurement system deployed across multiple corporate clients.',
       'Translated Change Requests (CR) into controlled system modifications, conducting cross-module impact analysis within a monolithic architecture (1,000+ tables).',
@@ -142,7 +142,7 @@ const experiences = [
     location: 'Jakarta, ID',
     period: 'Nov 2024 – Aug 2025',
     current: false,
-    subOrg: null,
+    placedAt: null,
     bullets: [
       'Assigned to the Retail Enablers Digital Delivery (RDL) Division for the Retail Productive Banking system across microservices and low-code internal modules.',
       'Developed RESTful APIs using Spring Boot consuming Oracle Database and PostgreSQL, including stored procedures and DBeaver query optimization to align with retail lending rules.',
@@ -154,32 +154,14 @@ const experiences = [
     company: 'PT. Elang Mahkota Teknologi Tbk (EMTEK)',
     url: 'https://www.emtek.co.id/',
     role: 'Software Developer · Internship (On-site)',
+    placedAt: { name: 'PT Abhimata Citra Abadi', url: 'https://www.abhimata.co.id/' },
     location: 'Jakarta, ID',
     period: 'Aug 2023 – Dec 2023',
     current: false,
-    subOrg: {
-      prefix: 'Contributed to the internal Human Resources Information System (HRIS) at ',
-      name: 'PT Abhimata Citra Abadi',
-      url: 'https://www.abhimata.co.id/',
-      suffix: ' (EMTEK Group).',
-    },
     bullets: [
-      'Built 40+ REST API endpoints with Node.js, Express.js, and MySQL within an MVC architecture, including OTP email authentication.',
-      'Delivered modules for attendance tracking, room booking, employee claims, and leave management aligned with HR workflows.',
+      'Built 40+ REST API endpoints for the internal Human Resources Information System (HRIS) using Node.js, Express.js, and MySQL within an MVC architecture, including OTP email authentication.',
+      'Delivered modules for attendance tracking, room booking, employee claims, and leave management aligned with HR operational workflows.',
       'Conducted bi-weekly requirement validation presentations with the Head of HR to align technical implementation with organizational goals.',
-    ],
-  },
-  {
-    company: 'Universitas Ahmad Dahlan',
-    url: 'https://uad.ac.id/',
-    role: 'Computer Lab Assistant · Part-time',
-    location: 'Yogyakarta, ID',
-    period: '2021 – 2022',
-    current: false,
-    subOrg: null,
-    bullets: [
-      'Facilitated practicum classes for Informatics Logic and Basic Computer Systems across 6 slots (~15 students per slot).',
-      'Designed pretest, practicum, and posttest assessments, graded student exams, and supported student Q&A sessions.',
     ],
   },
 ];
@@ -188,7 +170,7 @@ const education = [
   {
     institution: 'Universitas Ahmad Dahlan',
     url: 'https://uad.ac.id/',
-    program: 'Bachelor of Computer Science, Informatics',
+    program: 'Bachelor of Computer Science, Informatics · Blended (Online & On-site)',
     location: 'Yogyakarta, ID',
     period: '2020 – 2024',
     bullets: [
@@ -201,7 +183,7 @@ const education = [
     institution: 'Bangkit Academy',
     url: 'https://grow.google/intl/id_id/bangkit/',
     program: 'Cloud Computing Cohort (Google, Tokopedia, Gojek & Traveloka)',
-    location: 'Remote',
+    location: 'Online',
     period: '2023',
     bullets: [
       'Completed intensive cloud computing and backend development curriculum across Coursera, Dicoding, and Google Cloud Skills Boost.',
@@ -212,7 +194,7 @@ const education = [
     institution: 'Universitas Muhammadiyah Magelang',
     url: 'https://unimma.ac.id/',
     program: 'KMMI Cyber Security',
-    location: 'Magelang, ID',
+    location: 'Online',
     period: '2021',
     bullets: [
       'Grade: 90.0 / 100.',
@@ -221,7 +203,7 @@ const education = [
   },
 ];
 
-const certifications = [
+const courses = [
   {
     name: 'Artificial Intelligence (Fresh Graduate Academy)',
     issuer: 'Digital Talent Scholarship (Komdigi)',
@@ -275,11 +257,11 @@ const leadership = [
     desc: 'Mentored students enrolled in Google Cloud Computing Foundations (GCCF), tracked learning progress, and reported outcomes to program managers.',
   },
   {
-    role: 'Community Specialist — Learning Support',
-    org: 'Archilab Academy',
-    url: null,
-    period: 'Apr 2022 – Jul 2022',
-    desc: 'Distributed Data Science learning materials, supported learner Q&A, and moderated the Discord study community.',
+    role: 'Computer Lab Assistant',
+    org: 'Universitas Ahmad Dahlan',
+    url: 'https://uad.ac.id/',
+    period: '2021 – 2022',
+    desc: 'Facilitated Informatics Logic and Basic Computer Systems practicum across 6 slots (~15 students/slot), authored assessments, and graded exams.',
   },
   {
     role: 'Staff of Communication & Information',
@@ -344,10 +326,10 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Farkhan — Muhammad Farkhan Maulana | Software Engineer</title>
+    <title>Farkhan — M. Farkhan Maulana | Software Engineer</title>
     <meta
       name="description"
-      content="Farkhan (Muhammad Farkhan Maulana) — Software Engineer | Tech–Business Hybrid | Enterprise Systems in Jakarta. Enterprise engineering, fintech IT operations, and AI-assisted workflows."
+      content="Farkhan (M. Farkhan Maulana) — Software Engineer | Tech–Business Hybrid | Enterprise Systems in Jakarta. Enterprise engineering, fintech IT operations, and AI-assisted workflows."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -356,7 +338,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="farkhanmaul.id" />
-    <meta property="og:title" content="Farkhan — Muhammad Farkhan Maulana | Software Engineer" />
+    <meta property="og:title" content="Farkhan — M. Farkhan Maulana | Software Engineer" />
     <meta
       property="og:description"
       content="Technology professional with nearly 4 years of experience across enterprise software engineering, fintech IT operations, and AI-assisted development workflows."
@@ -367,7 +349,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Farkhan Maulana — Software Engineer | Tech–Business Hybrid (farkhanmaul.id)" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Farkhan — Muhammad Farkhan Maulana | Software Engineer" />
+    <meta name="twitter:title" content="Farkhan — M. Farkhan Maulana | Software Engineer" />
     <meta
       name="twitter:description"
       content="Software Engineer | Tech–Business Hybrid | Enterprise Systems — Jakarta, Indonesia."
@@ -655,14 +637,14 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 7px;
-        min-height: 36px;
-        padding: 7px 14px;
-        border-radius: 7px;
+        gap: 6px;
+        min-height: 30px;
+        padding: 5px 11px;
+        border-radius: 6px;
         border: 1px solid var(--btn-bg);
         background: var(--btn-bg);
         color: var(--btn-ink);
-        font: 600 0.84rem var(--sans);
+        font: 600 0.78rem var(--sans);
         cursor: pointer;
         text-decoration: none;
         white-space: nowrap;
@@ -1104,7 +1086,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
       <div class="top-nav-inner">
         <div class="nav-links">
           <a href="#experience">Experience</a>
-          <a href="#certifications">Certifications</a>
+          <a href="#courses">Courses</a>
           <a href="#education">Education</a>
           <a href="#leadership">Volunteering</a>
         </div>
@@ -1133,15 +1115,15 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
           <div>
             <h1>Farkhan</h1>
             <div class="name-ornament">
-              <p class="fullname">Muhammad Farkhan Maulana</p>
+              <p class="fullname">M. Farkhan Maulana</p>
             </div>
             <p class="role-line">Software Engineer · Tech–Business Hybrid · Enterprise Systems · Jakarta</p>
           </div>
           <button type="button" class="btn" popovertarget="cv-modal">
-            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
               <path d="M7.4 1.5h1.2v7.2l2.2-2.2.85.85L8 11 4.35 7.35l.85-.85 2.2 2.2V1.5ZM2.5 12.2h11v1.3h-11v-1.3Z" />
             </svg>
-            Download CV (PDF)
+            Download CV
           </button>
         </div>
 
@@ -1200,19 +1182,20 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
                 <span class="period">{exp.period}</span>
               </div>
               <div class="entry-sub">
-                <span>{exp.role}</span>
+                <span>
+                  {exp.role}
+                  {exp.placedAt && (
+                    <>
+                      {' · Placed at '}
+                      <a class="inline-link" href={exp.placedAt.url} target="_blank" rel="noopener noreferrer">
+                        {exp.placedAt.name}
+                      </a>
+                    </>
+                  )}
+                </span>
                 <span class="mono-meta">{exp.location}</span>
               </div>
               <ul class="bullets">
-                {exp.subOrg && (
-                  <li>
-                    {exp.subOrg.prefix}
-                    <a class="inline-link" href={exp.subOrg.url} target="_blank" rel="noopener noreferrer">
-                      {exp.subOrg.name}
-                    </a>
-                    {exp.subOrg.suffix}
-                  </li>
-                )}
                 {exp.bullets.map((b) => (
                   <li>{b}</li>
                 ))}
@@ -1222,21 +1205,21 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         </div>
       </section>
 
-      <section id="certifications" aria-labelledby="certifications-heading">
+      <section id="courses" aria-labelledby="courses-heading">
         <div class="section-head">
-          <h2 id="certifications-heading">Licenses &amp; Certifications</h2>
-          <span class="section-count">{certifications.length} credentials</span>
+          <h2 id="courses-heading">Courses &amp; Training</h2>
+          <span class="section-count">{courses.length} programs</span>
         </div>
         <ul class="card-grid">
-          {certifications.map((cert) => (
+          {courses.map((course) => (
             <li class="card">
               <div class="card-title">
-                <a class="ext-link" href={cert.url} target="_blank" rel="noopener noreferrer">{cert.name}</a>
+                <a class="ext-link" href={course.url} target="_blank" rel="noopener noreferrer">{course.name}</a>
               </div>
-              <p class="card-sub">{cert.issuer}</p>
+              <p class="card-sub">{course.issuer}</p>
               <div class="card-foot">
-                <span class="mono-meta">{cert.date}</span>
-                <span class="cred-id">ID: {cert.credentialId}</span>
+                <span class="mono-meta">{course.date}</span>
+                <span class="cred-id">ID: {course.credentialId}</span>
               </div>
             </li>
           ))}
@@ -1273,7 +1256,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
 
       <section id="leadership" aria-labelledby="leadership-heading">
         <div class="section-head">
-          <h2 id="leadership-heading">Volunteering &amp; Organizations</h2>
+          <h2 id="leadership-heading">Volunteering &amp; Mentorship</h2>
           <span class="section-count">{leadership.length} roles</span>
         </div>
         <ul class="card-grid">
@@ -1281,12 +1264,8 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
             <li class="card">
               <div class="card-title">{item.role}</div>
               <p class="card-sub">
-                {item.url ? (
-                  <a class="ext-link" href={item.url} target="_blank" rel="noopener noreferrer">{item.org}</a>
-                ) : (
-                  item.org
-                )}{' '}
-                · <span class="mono-meta">{item.period}</span>
+                <a class="ext-link" href={item.url} target="_blank" rel="noopener noreferrer">{item.org}</a> ·{' '}
+                <span class="mono-meta">{item.period}</span>
               </p>
               <p class="card-desc">{item.desc}</p>
             </li>
@@ -1303,7 +1282,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
           <a href="/farkhanmaul.vcf" download="Farkhan-Maulana.vcf">Save vCard</a>
           <a href="/qr.svg" target="_blank" rel="noopener noreferrer">QR Code</a>
         </div>
-        <span>© 2026 Muhammad Farkhan Maulana</span>
+        <span>© 2026 M. Farkhan Maulana</span>
       </footer>
     </main>
   </body>
