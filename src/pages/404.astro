@@ -20,7 +20,10 @@
       body {
         height: 100%;
         margin: 0;
-        background: #ffffff;
+        background-color: #ffffff;
+        background-image:
+          repeating-linear-gradient(45deg, rgba(20, 20, 22, 0.032) 0 1px, transparent 1px 18px),
+          repeating-linear-gradient(-45deg, rgba(20, 20, 22, 0.032) 0 1px, transparent 1px 18px);
         color: #141416;
         font-family: system-ui, -apple-system, sans-serif;
         line-height: 1.5;
@@ -34,7 +37,8 @@
       }
       h1 {
         margin: 0 0 8px;
-        font-size: clamp(1.35rem, 3vw, 1.75rem);
+        font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, Cambria, serif;
+        font-size: clamp(1.75rem, 4vw, 2.25rem);
         font-weight: 600;
         letter-spacing: -0.02em;
       }

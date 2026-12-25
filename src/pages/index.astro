@@ -392,6 +392,8 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         --btn-hover: #323238;
         --backdrop: rgba(17, 17, 17, 0.42);
         --shadow: rgba(0, 0, 0, 0.14);
+        --pat: rgba(20, 20, 22, 0.032);
+        --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, Cambria, serif;
         --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
       }
@@ -411,6 +413,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         --btn-hover: #eceef2;
         --backdrop: rgba(10, 11, 14, 0.62);
         --shadow: rgba(0, 0, 0, 0.42);
+        --pat: rgba(226, 228, 233, 0.032);
       }
 
       * {
@@ -419,11 +422,34 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
 
       html {
         scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: var(--line-hover) transparent;
+      }
+
+      ::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: var(--line);
+        border-radius: 999px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--line-hover);
       }
 
       body {
         margin: 0;
-        background: var(--bg);
+        background-color: var(--bg);
+        background-image:
+          repeating-linear-gradient(45deg, var(--pat) 0 1px, transparent 1px 18px),
+          repeating-linear-gradient(-45deg, var(--pat) 0 1px, transparent 1px 18px);
         color: var(--ink);
         font-family: var(--sans);
         line-height: 1.64;
@@ -568,18 +594,40 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
 
       h1 {
         margin: 0;
-        font-size: clamp(1.9rem, 4.6vw, 2.4rem);
-        font-weight: 760;
-        letter-spacing: -0.035em;
-        line-height: 1.08;
+        font-family: var(--serif);
+        font-size: clamp(2.15rem, 5.2vw, 2.75rem);
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        line-height: 1.04;
+      }
+
+      .name-ornament {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 8px 0 10px;
+      }
+
+      .name-ornament::before {
+        content: '';
+        width: 18px;
+        height: 1px;
+        background: var(--line-hover);
+      }
+
+      .name-ornament::after {
+        content: '✦';
+        font-size: 0.62rem;
+        color: var(--line-hover);
+        line-height: 1;
       }
 
       .fullname {
-        margin: 4px 0 8px;
-        font-size: 0.92rem;
+        margin: 0;
+        font-size: 0.9rem;
         font-weight: 500;
         color: var(--muted);
-        letter-spacing: -0.005em;
+        letter-spacing: 0.01em;
       }
 
       .role-line {
@@ -588,25 +636,13 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         color: var(--ink-2);
       }
 
-      .intro {
-        display: grid;
-        gap: 12px;
-        margin: 0 0 18px;
-        max-width: 68ch;
-      }
-
       .intro-lead {
-        margin: 0;
-        font-size: 1.02rem;
-        font-weight: 560;
-        color: var(--ink);
-        letter-spacing: -0.01em;
-      }
-
-      .intro p {
-        margin: 0;
-        font-size: 0.94rem;
+        margin: 0 0 14px;
+        max-width: 64ch;
+        font-size: 1rem;
+        font-weight: 460;
         color: var(--ink-2);
+        line-height: 1.62;
       }
 
       .openness {
@@ -1039,6 +1075,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
           --line-hover: #a1a1aa;
           --btn-bg: #18181b;
           --btn-ink: #ffffff;
+          --pat: transparent;
         }
         .top-nav,
         .btn,
@@ -1095,7 +1132,9 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         <div class="hero-top">
           <div>
             <h1>Farkhan</h1>
-            <p class="fullname">Muhammad Farkhan Maulana</p>
+            <div class="name-ornament">
+              <p class="fullname">Muhammad Farkhan Maulana</p>
+            </div>
             <p class="role-line">Software Engineer · Tech–Business Hybrid · Enterprise Systems · Jakarta</p>
           </div>
           <button type="button" class="btn" popovertarget="cv-modal">
@@ -1106,19 +1145,10 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
           </button>
         </div>
 
-        <div class="intro">
-          <p class="intro-lead">
-            I bridge software engineering and business operations — building, analyzing, and keeping enterprise systems
-            dependable.
-          </p>
-          <p>
-            Over nearly 4 years across engineering and operations, I started building backend HRIS services at
-            <a class="inline-link" href="https://www.abhimata.co.id/" target="_blank" rel="noopener noreferrer">PT Abhimata Citra Abadi</a>
-            (EMTEK Group), moved into retail banking microservices at BNI, and delivered cross-module enterprise
-            changes at MMI. Now I focus on fintech IT Operations at Kredinesia — combining SQL data reconciliation,
-            operational governance, and AI-assisted multi-agent workflows.
-          </p>
-        </div>
+        <p class="intro-lead">
+          I bridge software engineering and business operations — building, analyzing, and keeping enterprise systems
+          dependable through pragmatic engineering and AI-assisted workflows.
+        </p>
 
         <p class="openness">Open to software engineering, IT operations &amp; tech–business collaborations · Jakarta or remote</p>
 
