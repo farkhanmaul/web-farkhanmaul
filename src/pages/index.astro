@@ -44,6 +44,10 @@ const personSchema = {
           '@type': 'EducationalOrganization',
           name: 'Bangkit Academy',
         },
+        {
+          '@type': 'CollegeOrUniversity',
+          name: 'Universitas Muhammadiyah Magelang',
+        },
       ],
       hasCredential: [
         {
@@ -135,12 +139,13 @@ const experiences = [
 const education = [
   {
     institution: 'Universitas Ahmad Dahlan',
-    program: 'Bachelor of Computer Science',
+    program: 'Bachelor of Computer Science, Informatics',
     location: 'Yogyakarta, ID',
-    period: 'Sep 2020 – Sep 2024',
+    period: '2020 – 2024',
     bullets: [
-      'Graduated with GPA 3.88 / 4.00.',
-      '1st Place in The Abstract Writing Competition — Physics Student Association, UAD (Feb 2022).',
+      'Grade: 3.88 / 4.00 (Cumlaude).',
+      'Relevant Coursework: Algorithms, Data Structures, Operating Systems, Object-Oriented Programming, Databases, Software Development.',
+      'Activities & Honors: Staff of Communication & Information Department (BEM FTI); 1st Place in The Abstract Writing Competition (Physics Student Association, Feb 2022).',
     ],
   },
   {
@@ -151,6 +156,16 @@ const education = [
     bullets: [
       'Completed intensive cloud computing and backend development curriculum across Coursera, Dicoding, and Google Cloud Skills Boost.',
       'Built and deployed backend services for the "Freshcan" Capstone mobile application on Google Cloud Platform.',
+    ],
+  },
+  {
+    institution: 'Universitas Muhammadiyah Magelang',
+    program: 'KMMI Cyber Security',
+    location: 'Magelang, ID',
+    period: '2021',
+    bullets: [
+      'Grade: 90.0 / 100.',
+      'Relevant Coursework: Network Vulnerability, Cloud Security, Data Security, Penetration Testing, Service Level Agreement.',
     ],
   },
 ];
@@ -211,28 +226,7 @@ const leadership = [
     role: 'Staff of Communication & Information Department',
     org: 'BEM Fakultas Teknologi Industri, UAD',
     period: 'Feb 2021 – Feb 2022',
-    desc: 'Grew Instagram audience from ~2,000 to 3,500 followers, produced 5 Spotify podcast episodes (300+ active listeners/episode), and edited campaign videos.',
-  },
-];
-
-const projects = [
-  {
-    name: 'GymLog & Fitness Reference',
-    meta: 'GitHub · Static Web App',
-    desc: 'Personal training dashboard, body composition tracking, progress grid, and integrated CrossFit/Hyrox movement & nutrition reference guide.',
-    url: 'https://github.com/farkhanmaul/gymlog',
-  },
-  {
-    name: 'Balung Pisah Audit Notes',
-    meta: 'GitHub · Security & Architecture',
-    desc: 'Public architecture analysis, LLM gateway security audit, and governance documentation for the Balung Pisah civic platform.',
-    url: 'https://github.com/farkhanmaul/note-balungpisah',
-  },
-  {
-    name: 'FreshCan Backend (Bangkit Capstone)',
-    meta: 'GitHub · Node.js & Google Cloud',
-    desc: 'Cloud backend API services built and deployed on Google Cloud Platform for the FreshCan mobile application.',
-    url: 'https://github.com/Freshcan/cc-backend',
+    desc: 'Grew Instagram audience from ~1,000 to 3,000+ followers, produced 5 Spotify podcast episodes (300+ active listeners/episode), and edited campaign videos.',
   },
 ];
 ---
@@ -245,7 +239,7 @@ const projects = [
     <title>Farkhan Maulana — Software Engineer | Tech–Business Hybrid</title>
     <meta
       name="description"
-      content="Farkhan Maulana (Muhammad Farkhan Maulana) — Software Engineer | Tech–Business Hybrid | Enterprise Systems in Jakarta Metropolitan Area. Banking & e-procurement experience, certifications, and projects."
+      content="Farkhan Maulana (Muhammad Farkhan Maulana) — Software Engineer | Tech–Business Hybrid | Enterprise Systems in Jakarta Metropolitan Area. Banking & e-procurement experience, certifications, and education."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -446,8 +440,8 @@ const projects = [
       .inline-links {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px 16px;
-        font-size: 0.9rem;
+        gap: 6px 14px;
+        font-size: 0.88rem;
       }
 
       a {
@@ -544,21 +538,26 @@ const projects = [
         color: var(--ink-2);
       }
 
-      .contact-line {
-        margin: 0 0 12px;
-        font-size: 0.94rem;
-        color: var(--ink-2);
-      }
-
       footer {
         margin-top: 44px;
         padding-top: 16px;
         border-top: 1px solid var(--line);
         display: flex;
         justify-content: space-between;
+        align-items: center;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 8px 16px;
         font-size: 0.84rem;
+        color: var(--muted);
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a {
         color: var(--muted);
       }
 
@@ -637,8 +636,6 @@ const projects = [
           <a href="#certifications">Certifications</a>
           <a href="#education">Education</a>
           <a href="#leadership">Volunteering</a>
-          <a href="#projects">Projects</a>
-          <a href="#contact">Contact</a>
         </div>
       </div>
     </nav>
@@ -659,6 +656,9 @@ const projects = [
             <a href="mailto:farkhanmaul25@gmail.com">farkhanmaul25@gmail.com</a>
             <a href="https://www.linkedin.com/in/farkhanmaul/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="https://github.com/farkhanmaul" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://me.developers.google.com/u/102081039922458329998" target="_blank" rel="noopener noreferrer">Google Dev</a>
+            <a href="https://www.instagram.com/farkhanmaul/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://x.com/farkhanmaul" target="_blank" rel="noopener noreferrer">X</a>
           </div>
         </div>
       </header>
@@ -756,44 +756,12 @@ const projects = [
         </ul>
       </section>
 
-      <section id="projects" aria-labelledby="projects-heading">
-        <h2 id="projects-heading">Selected Projects</h2>
-        <ul class="simple-list">
-          {projects.map((p) => (
-            <li>
-              <div class="entry-head">
-                <strong>
-                  <a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a>
-                </strong>
-                <span class="mono-meta">{p.meta}</span>
-              </div>
-              <p>{p.desc}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="contact" aria-labelledby="contact-heading">
-        <h2 id="contact-heading">Contact</h2>
-        <p class="contact-line">
-          Jakarta Metropolitan Area, Indonesia. Open to discussing enterprise systems, software engineering, and
-          tech–business collaboration.
-        </p>
-        <div class="inline-links">
-          <a href="mailto:farkhanmaul25@gmail.com">farkhanmaul25@gmail.com</a>
-          <a href="https://www.linkedin.com/in/farkhanmaul/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com/farkhanmaul" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://me.developers.google.com/u/102081039922458329998" target="_blank" rel="noopener noreferrer">Google Dev</a>
-          <a href="https://www.instagram.com/farkhanmaul/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://x.com/farkhanmaul" target="_blank" rel="noopener noreferrer">X</a>
-          <a href="/farkhanmaul.vcf" download="Farkhan-Maulana.vcf">Save Contact (.vcf)</a>
-          <a href="/qr.svg" target="_blank" rel="noopener noreferrer">QR Code</a>
-        </div>
-      </section>
-
       <footer>
-        <span>© 2026 Muhammad Farkhan Maulana</span>
-        <span class="mono-meta">farkhanmaul.id</span>
+        <span>© 2026 Muhammad Farkhan Maulana · farkhanmaul.id</span>
+        <span class="footer-links">
+          <a href="/farkhanmaul.vcf" download="Farkhan-Maulana.vcf">vCard</a>
+          <a href="/qr.svg" target="_blank" rel="noopener noreferrer">QR</a>
+        </span>
       </footer>
     </main>
   </body>

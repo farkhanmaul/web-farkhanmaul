@@ -26,8 +26,10 @@ jobs:
         run: node scripts/check-site.mjs
       - name: Dependency audit (summary)
         run: npm audit --omit=dev || true
-      - name: Run Lighthouse CI
+      - name: Run Lighthouse CI (Mobile)
         run: npx --yes @lhci/cli@0.15.x autorun
+      - name: Run Lighthouse CI (Desktop)
+        run: npx --yes @lhci/cli@0.15.x autorun --collect.settings.preset=desktop
 
       - name: Deploy production to Cloudflare Pages (main only)
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

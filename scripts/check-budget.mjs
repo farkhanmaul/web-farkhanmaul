@@ -4,12 +4,12 @@ import zlib from 'node:zlib';
 
 const distDir = path.resolve('dist');
 const budgets = {
-  htmlMaxKb: 30,
-  cssMaxKb: 50,
+  htmlMaxKb: 10,
+  cssMaxKb: 15,
   jsMaxKb: 0,
-  imageMaxKb: 150,
-  fontTotalMaxKb: 100,
-  totalHomepageMaxKb: 500,
+  imageMaxKb: 80,
+  fontTotalMaxKb: 50,
+  totalHomepageMaxKb: 100,
 };
 
 const IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.svg']);
