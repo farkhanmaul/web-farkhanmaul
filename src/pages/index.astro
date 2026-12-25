@@ -15,20 +15,20 @@ const personSchema = {
       '@type': 'ProfilePage',
       '@id': `${canonical}#profile`,
       url: canonical,
-      name: 'Farkhan Maulana — Software Engineer | Tech–Business Hybrid',
+      name: 'Farkhan — Muhammad Farkhan Maulana | Software Engineer & Tech–Business Hybrid',
       isPartOf: { '@id': `${canonical}#website` },
       mainEntity: { '@id': `${canonical}#person` },
     },
     {
       '@type': 'Person',
       '@id': `${canonical}#person`,
-      name: 'Farkhan Maulana',
-      alternateName: ['Muhammad Farkhan Maulana', 'farkhanmaul'],
+      name: 'Muhammad Farkhan Maulana',
+      alternateName: ['Farkhan', 'Farkhan Maulana', 'farkhanmaul'],
       url: canonical,
       jobTitle: 'Software Engineer | Tech–Business Hybrid | Enterprise Systems',
       description:
         'Technology professional with nearly 4 years of experience across enterprise software engineering, fintech IT operations, and AI-assisted development workflows.',
-      email: 'mailto:farkhanmaul25@gmail.com',
+      email: 'mailto:hello@farkhanmaul.id',
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Jakarta',
@@ -111,6 +111,7 @@ const experiences = [
     location: 'Jakarta, ID',
     period: 'Apr 2026 – Present',
     current: true,
+    subOrg: null,
     bullets: [
       'Processed approximately 400–1,000 SLIK repayment records per week, handling H+3 loan settlement reporting cycles three times weekly to support timely borrower credit status updates.',
       'Extracted, consolidated, and reported weekly lending portfolio metrics, including outstanding loans, TKB (Repayment Success Rate), and other portfolio performance indicators for corporate website updates.',
@@ -126,6 +127,7 @@ const experiences = [
     location: 'Jakarta, ID',
     period: 'Jul 2025 – Apr 2026',
     current: false,
+    subOrg: null,
     bullets: [
       'Contributed to the development and enhancement of an enterprise-level e-Procurement system deployed across multiple corporate clients.',
       'Translated Change Requests (CR) into controlled system modifications, conducting cross-module impact analysis within a monolithic architecture (1,000+ tables).',
@@ -140,6 +142,7 @@ const experiences = [
     location: 'Jakarta, ID',
     period: 'Nov 2024 – Aug 2025',
     current: false,
+    subOrg: null,
     bullets: [
       'Assigned to the Retail Enablers Digital Delivery (RDL) Division for the Retail Productive Banking system across microservices and low-code internal modules.',
       'Developed RESTful APIs using Spring Boot consuming Oracle Database and PostgreSQL, including stored procedures and DBeaver query optimization to align with retail lending rules.',
@@ -154,8 +157,13 @@ const experiences = [
     location: 'Jakarta, ID',
     period: 'Aug 2023 – Dec 2023',
     current: false,
+    subOrg: {
+      prefix: 'Contributed to the internal Human Resources Information System (HRIS) at ',
+      name: 'PT Abhimata Citra Abadi',
+      url: 'https://www.abhimata.co.id/',
+      suffix: ' (EMTEK Group).',
+    },
     bullets: [
-      'Contributed to the internal Human Resources Information System (HRIS) at PT Abhimata Citra Abadi (EMTEK Group).',
       'Built 40+ REST API endpoints with Node.js, Express.js, and MySQL within an MVC architecture, including OTP email authentication.',
       'Delivered modules for attendance tracking, room booking, employee claims, and leave management aligned with HR workflows.',
       'Conducted bi-weekly requirement validation presentations with the Head of HR to align technical implementation with organizational goals.',
@@ -168,6 +176,7 @@ const experiences = [
     location: 'Yogyakarta, ID',
     period: '2021 – 2022',
     current: false,
+    subOrg: null,
     bullets: [
       'Facilitated practicum classes for Informatics Logic and Basic Computer Systems across 6 slots (~15 students per slot).',
       'Designed pretest, practicum, and posttest assessments, graded student exams, and supported student Q&A sessions.',
@@ -284,7 +293,7 @@ const leadership = [
 const socialLinks = [
   {
     label: 'Email',
-    href: 'mailto:farkhanmaul25@gmail.com',
+    href: 'mailto:hello@farkhanmaul.id',
     external: false,
     icon: 'M2 4.5A1.5 1.5 0 0 1 3.5 3h9A1.5 1.5 0 0 1 14 4.5v7a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5v-7Zm1.4-.1L8 7.8l4.6-3.4H3.4Zm9.2 1.7L8.4 9.2a.7.7 0 0 1-.8 0L3.4 6.1v5.4c0 .1.1.2.2.2h8.8c.1 0 .2-.1.2-.2V6.1Z',
   },
@@ -326,18 +335,19 @@ const socialLinks = [
   },
 ];
 
-const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;try{s=localStorage.getItem(k)}catch(e){}d.dataset.theme=s==="dark"||s==="light"?s:matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#theme-btn");if(!b)return;var n=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=n;b.ariaPressed=n==="dark";try{localStorage.setItem(k,n)}catch(e){}});addEventListener("DOMContentLoaded",function(){var b=document.getElementById("theme-btn");if(b)b.ariaPressed=d.dataset.theme==="dark"})}();`;
+// Default always light; only switches to dark when user explicitly toggles (saved in localStorage)
+const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;try{s=localStorage.getItem(k)}catch(e){}d.dataset.theme=s==="dark"?"dark":"light";addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#theme-btn");if(!b)return;var n=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=n;b.ariaPressed=n==="dark";try{localStorage.setItem(k,n)}catch(e){}});addEventListener("DOMContentLoaded",function(){var b=document.getElementById("theme-btn");if(b)b.ariaPressed=d.dataset.theme==="dark"})}();`;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <title>Farkhan Maulana — Software Engineer | Tech–Business Hybrid</title>
+    <title>Farkhan — Muhammad Farkhan Maulana | Software Engineer</title>
     <meta
       name="description"
-      content="Farkhan Maulana (Muhammad Farkhan Maulana) — Software Engineer | Tech–Business Hybrid | Enterprise Systems in Jakarta Metropolitan Area. Enterprise engineering, fintech IT operations, and AI-assisted workflows."
+      content="Farkhan (Muhammad Farkhan Maulana) — Software Engineer | Tech–Business Hybrid | Enterprise Systems in Jakarta. Enterprise engineering, fintech IT operations, and AI-assisted workflows."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -346,7 +356,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="farkhanmaul.id" />
-    <meta property="og:title" content="Farkhan Maulana — Software Engineer | Tech–Business Hybrid" />
+    <meta property="og:title" content="Farkhan — Muhammad Farkhan Maulana | Software Engineer" />
     <meta
       property="og:description"
       content="Technology professional with nearly 4 years of experience across enterprise software engineering, fintech IT operations, and AI-assisted development workflows."
@@ -357,45 +367,50 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Farkhan Maulana — Software Engineer | Tech–Business Hybrid (farkhanmaul.id)" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Farkhan Maulana — Software Engineer | Tech–Business Hybrid" />
+    <meta name="twitter:title" content="Farkhan — Muhammad Farkhan Maulana | Software Engineer" />
     <meta
       name="twitter:description"
-      content="Software Engineer | Tech–Business Hybrid | Enterprise Systems — Jakarta Metropolitan Area."
+      content="Software Engineer | Tech–Business Hybrid | Enterprise Systems — Jakarta, Indonesia."
     />
     <meta name="twitter:image" content="https://farkhanmaul.id/og-image.png" />
 
     <script is:inline set:html={themeScript} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 
-    <style>
+    <style is:global>
       :root {
         --bg: #ffffff;
         --surface: #fafafa;
         --surface-2: #f4f4f5;
-        --ink: #111111;
-        --ink-2: #2f2f32;
-        --muted: #52525b;
+        --ink: #141416;
+        --ink-2: #34343a;
+        --muted: #5b5b64;
         --line: #e4e4e7;
         --line-hover: #a1a1aa;
-        --btn-hover: #27272a;
-        --backdrop: rgba(17, 17, 17, 0.45);
+        --btn-bg: #18181b;
+        --btn-ink: #ffffff;
+        --btn-hover: #323238;
+        --backdrop: rgba(17, 17, 17, 0.42);
         --shadow: rgba(0, 0, 0, 0.14);
         --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
       }
 
+      /* Soft charcoal dark palette — gentle contrast, zero harshness */
       html[data-theme='dark'] {
-        --bg: #0c0c0d;
-        --surface: #141416;
-        --surface-2: #1e1e22;
-        --ink: #f4f4f5;
-        --ink-2: #d4d4d8;
-        --muted: #a1a1aa;
-        --line: #27272a;
-        --line-hover: #52525b;
-        --btn-hover: #e4e4e7;
-        --backdrop: rgba(0, 0, 0, 0.68);
-        --shadow: rgba(0, 0, 0, 0.5);
+        --bg: #18191c;
+        --surface: #1f2126;
+        --surface-2: #272a30;
+        --ink: #e2e4e9;
+        --ink-2: #b9bec8;
+        --muted: #8b919e;
+        --line: #2d3038;
+        --line-hover: #4c5260;
+        --btn-bg: #d7dbe2;
+        --btn-ink: #18191c;
+        --btn-hover: #eceef2;
+        --backdrop: rgba(10, 11, 14, 0.62);
+        --shadow: rgba(0, 0, 0, 0.42);
       }
 
       * {
@@ -411,7 +426,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         background: var(--bg);
         color: var(--ink);
         font-family: var(--sans);
-        line-height: 1.62;
+        line-height: 1.64;
         font-variant-numeric: tabular-nums;
         -webkit-font-smoothing: antialiased;
         transition: background-color 0.2s ease, color 0.2s ease;
@@ -427,8 +442,8 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         top: 12px;
         z-index: 100;
         padding: 8px 12px;
-        background: var(--ink);
-        color: var(--bg);
+        background: var(--btn-bg);
+        color: var(--btn-ink);
         text-decoration: none;
         font-size: 0.875rem;
         border-radius: 6px;
@@ -444,55 +459,21 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
       }
 
       .top-nav-inner {
-        max-width: 820px;
+        max-width: 780px;
         margin: 0 auto;
-        padding: 11px 20px;
+        padding: 10px 20px;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        flex-wrap: wrap;
-      }
-
-      .nav-brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font: 700 0.88rem var(--mono);
-        letter-spacing: -0.02em;
-        color: var(--ink);
-        text-decoration: none;
-      }
-
-      .brand-mark {
-        display: grid;
-        place-items: center;
-        width: 22px;
-        height: 22px;
-        border-radius: 5px;
-        background: var(--ink);
-        color: var(--bg);
-        font: 700 10px var(--mono);
-        transition: transform 0.18s ease;
-      }
-
-      .nav-brand:hover .brand-mark {
-        transform: scale(1.06);
-      }
-
-      .nav-right {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        flex-wrap: wrap;
       }
 
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 16px;
+        gap: 18px;
         flex-wrap: wrap;
-        font-size: 0.85rem;
+        font-size: 0.84rem;
         font-weight: 500;
       }
 
@@ -530,6 +511,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         place-items: center;
         width: 32px;
         height: 32px;
+        flex-shrink: 0;
         padding: 0;
         border-radius: 7px;
         border: 1px solid var(--line);
@@ -540,7 +522,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
       }
 
       .theme-btn:hover {
-        border-color: var(--ink);
+        border-color: var(--line-hover);
         color: var(--ink);
         background: var(--bg);
         transform: translateY(-1px);
@@ -564,14 +546,14 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
       }
 
       main {
-        max-width: 820px;
+        max-width: 780px;
         margin: 0 auto;
-        padding: clamp(32px, 5vw, 56px) 20px 72px;
+        padding: clamp(36px, 6vw, 60px) 20px 64px;
       }
 
       header.hero {
-        padding-bottom: 28px;
-        margin-bottom: 36px;
+        padding-bottom: 30px;
+        margin-bottom: 38px;
         border-bottom: 1px solid var(--line);
       }
 
@@ -581,35 +563,56 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         align-items: flex-start;
         gap: 16px;
         flex-wrap: wrap;
-        margin-bottom: 14px;
+        margin-bottom: 18px;
       }
 
       h1 {
-        margin: 0 0 6px;
-        font-size: clamp(1.75rem, 4.2vw, 2.25rem);
+        margin: 0;
+        font-size: clamp(1.9rem, 4.6vw, 2.4rem);
         font-weight: 760;
         letter-spacing: -0.035em;
-        line-height: 1.12;
+        line-height: 1.08;
       }
 
-      .headline {
-        margin: 0 0 6px;
-        font-size: 1rem;
+      .fullname {
+        margin: 4px 0 8px;
+        font-size: 0.92rem;
         font-weight: 500;
-        color: var(--ink-2);
+        color: var(--muted);
+        letter-spacing: -0.005em;
       }
 
-      .location {
+      .role-line {
         margin: 0;
         font: 500 0.8rem var(--mono);
-        color: var(--muted);
+        color: var(--ink-2);
       }
 
-      .summary {
-        margin: 0 0 20px;
-        font-size: 0.96rem;
+      .intro {
+        display: grid;
+        gap: 12px;
+        margin: 0 0 18px;
+        max-width: 68ch;
+      }
+
+      .intro-lead {
+        margin: 0;
+        font-size: 1.02rem;
+        font-weight: 560;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+      }
+
+      .intro p {
+        margin: 0;
+        font-size: 0.94rem;
         color: var(--ink-2);
-        max-width: 72ch;
+      }
+
+      .openness {
+        margin: 0 0 20px;
+        font: 500 0.8rem var(--mono);
+        color: var(--muted);
       }
 
       .btn {
@@ -617,13 +620,13 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         align-items: center;
         justify-content: center;
         gap: 7px;
-        min-height: 38px;
+        min-height: 36px;
         padding: 7px 14px;
         border-radius: 7px;
-        border: 1px solid var(--ink);
-        background: var(--ink);
-        color: var(--bg);
-        font: 600 0.85rem var(--sans);
+        border: 1px solid var(--btn-bg);
+        background: var(--btn-bg);
+        color: var(--btn-ink);
+        font: 600 0.84rem var(--sans);
         cursor: pointer;
         text-decoration: none;
         white-space: nowrap;
@@ -644,7 +647,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
 
       .btn-ghost:hover {
         background: var(--surface);
-        border-color: var(--ink);
+        border-color: var(--line-hover);
       }
 
       .social-grid {
@@ -670,7 +673,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
       }
 
       .chip:hover {
-        border-color: var(--ink);
+        border-color: var(--line-hover);
         background: var(--bg);
         transform: translateY(-1px);
       }
@@ -696,7 +699,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
 
       section {
         margin-bottom: 40px;
-        scroll-margin-top: 68px;
+        scroll-margin-top: 64px;
       }
 
       .section-head {
@@ -711,7 +714,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
 
       h2 {
         margin: 0;
-        font: 700 0.78rem var(--mono);
+        font: 700 0.77rem var(--mono);
         text-transform: uppercase;
         letter-spacing: 0.09em;
         color: var(--muted);
@@ -722,7 +725,6 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         color: var(--muted);
       }
 
-      /* Minimalist vertical timeline rail + dots */
       .timeline {
         position: relative;
         display: grid;
@@ -779,7 +781,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
 
       .entry h3 {
         margin: 0;
-        font-size: 1.02rem;
+        font-size: 1.01rem;
         font-weight: 700;
         letter-spacing: -0.015em;
         color: var(--ink);
@@ -790,7 +792,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         text-decoration: none;
         display: inline-flex;
         align-items: baseline;
-        gap: 4px;
+        gap: 3px;
         border-bottom: 1px solid transparent;
         transition: border-color 0.16s ease;
       }
@@ -811,6 +813,18 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         transform: translate(2px, -2px);
       }
 
+      .inline-link {
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-decoration-color: var(--line-hover);
+        transition: text-decoration-color 0.16s ease;
+      }
+
+      .inline-link:hover {
+        text-decoration-color: var(--ink);
+      }
+
       .entry-sub {
         display: flex;
         justify-content: space-between;
@@ -823,7 +837,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
       }
 
       .period {
-        font: 500 0.76rem var(--mono);
+        font: 500 0.75rem var(--mono);
         color: var(--muted);
         background: var(--surface-2);
         padding: 2px 7px;
@@ -832,8 +846,8 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
       }
 
       .entry.current .period {
-        background: var(--ink);
-        color: var(--bg);
+        background: var(--btn-bg);
+        color: var(--btn-ink);
       }
 
       .mono-meta {
@@ -917,32 +931,27 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
       }
 
       footer {
-        margin-top: 48px;
-        padding-top: 20px;
+        margin-top: 52px;
+        padding-top: 24px;
         border-top: 1px solid var(--line);
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
         font-size: 0.82rem;
         color: var(--muted);
       }
 
       .footer-note {
         margin: 0;
-        font-size: 0.88rem;
+        font-size: 0.9rem;
         color: var(--ink-2);
-      }
-
-      .footer-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 8px 16px;
       }
 
       .footer-links {
         display: flex;
+        justify-content: center;
         gap: 14px;
         flex-wrap: wrap;
       }
@@ -965,7 +974,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         width: calc(100% - 32px);
         margin: auto;
         padding: 20px 22px;
-        border: 1px solid var(--ink);
+        border: 1px solid var(--line-hover);
         border-radius: 10px;
         background: var(--bg);
         color: var(--ink);
@@ -1023,11 +1032,13 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
           --bg: #ffffff;
           --surface: #ffffff;
           --surface-2: #f4f4f5;
-          --ink: #111111;
-          --ink-2: #2f2f32;
-          --muted: #52525b;
+          --ink: #141416;
+          --ink-2: #34343a;
+          --muted: #5b5b64;
           --line: #d4d4d8;
           --line-hover: #a1a1aa;
+          --btn-bg: #18181b;
+          --btn-ink: #ffffff;
         }
         .top-nav,
         .btn,
@@ -1054,34 +1065,28 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
 
     <nav class="top-nav" aria-label="Section navigation">
       <div class="top-nav-inner">
-        <a class="nav-brand" href="/">
-          <span class="brand-mark" aria-hidden="true">FM</span>
-          <span>farkhanmaul.id</span>
-        </a>
-        <div class="nav-right">
-          <div class="nav-links">
-            <a href="#experience">Experience</a>
-            <a href="#certifications">Certifications</a>
-            <a href="#education">Education</a>
-            <a href="#leadership">Volunteering</a>
-          </div>
-          <button
-            type="button"
-            id="theme-btn"
-            class="theme-btn"
-            aria-label="Toggle dark mode"
-            aria-pressed="false"
-            title="Switch light / dark theme"
-          >
-            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-              <path d="M13.5 9.8A5.7 5.7 0 0 1 6.2 2.5a5.7 5.7 0 1 0 7.3 7.3Z" stroke-linejoin="round" />
-            </svg>
-            <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
-              <circle cx="8" cy="8" r="2.8" />
-              <path d="M8 1.6v1.5M8 12.9v1.5M1.6 8h1.5M12.9 8h1.5M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1" />
-            </svg>
-          </button>
+        <div class="nav-links">
+          <a href="#experience">Experience</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#education">Education</a>
+          <a href="#leadership">Volunteering</a>
         </div>
+        <button
+          type="button"
+          id="theme-btn"
+          class="theme-btn"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          title="Switch light / dark theme"
+        >
+          <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M13.5 9.8A5.7 5.7 0 0 1 6.2 2.5a5.7 5.7 0 1 0 7.3 7.3Z" stroke-linejoin="round" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.8" />
+            <path d="M8 1.6v1.5M8 12.9v1.5M1.6 8h1.5M12.9 8h1.5M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1" />
+          </svg>
+        </button>
       </div>
     </nav>
 
@@ -1089,9 +1094,9 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
       <header class="hero">
         <div class="hero-top">
           <div>
-            <h1>Farkhan Maulana</h1>
-            <p class="headline">Software Engineer | Tech–Business Hybrid | Enterprise Systems</p>
-            <p class="location">Jakarta Metropolitan Area, Indonesia</p>
+            <h1>Farkhan</h1>
+            <p class="fullname">Muhammad Farkhan Maulana</p>
+            <p class="role-line">Software Engineer · Tech–Business Hybrid · Enterprise Systems · Jakarta</p>
           </div>
           <button type="button" class="btn" popovertarget="cv-modal">
             <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
@@ -1101,11 +1106,21 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
           </button>
         </div>
 
-        <p class="summary">
-          Technology professional with nearly 4 years of experience across enterprise software engineering, fintech IT
-          operations, and data systems. Focused on aligning technical execution with business goals through
-          AI-assisted engineering and multi-AI workflow orchestration.
-        </p>
+        <div class="intro">
+          <p class="intro-lead">
+            I bridge software engineering and business operations — building, analyzing, and keeping enterprise systems
+            dependable.
+          </p>
+          <p>
+            Over nearly 4 years across engineering and operations, I started building backend HRIS services at
+            <a class="inline-link" href="https://www.abhimata.co.id/" target="_blank" rel="noopener noreferrer">PT Abhimata Citra Abadi</a>
+            (EMTEK Group), moved into retail banking microservices at BNI, and delivered cross-module enterprise
+            changes at MMI. Now I focus on fintech IT Operations at Kredinesia — combining SQL data reconciliation,
+            operational governance, and AI-assisted multi-agent workflows.
+          </p>
+        </div>
+
+        <p class="openness">Open to software engineering, IT operations &amp; tech–business collaborations · Jakarta or remote</p>
 
         <div class="social-grid" aria-label="Contact and profile links">
           {socialLinks.map((link) => (
@@ -1131,7 +1146,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
           PDF using your browser (<strong>Ctrl+P / Cmd+P → Save as PDF</strong>), or request the latest copy via email.
         </p>
         <div class="modal-actions">
-          <a class="btn" href="mailto:farkhanmaul25@gmail.com?subject=CV%20Request%20-%20Farkhan%20Maulana">
+          <a class="btn" href="mailto:hello@farkhanmaul.id?subject=CV%20Request%20-%20Farkhan%20Maulana">
             Request via Email
           </a>
           <button type="button" class="btn btn-ghost" popovertarget="cv-modal" popovertargetaction="hide">
@@ -1159,6 +1174,15 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
                 <span class="mono-meta">{exp.location}</span>
               </div>
               <ul class="bullets">
+                {exp.subOrg && (
+                  <li>
+                    {exp.subOrg.prefix}
+                    <a class="inline-link" href={exp.subOrg.url} target="_blank" rel="noopener noreferrer">
+                      {exp.subOrg.name}
+                    </a>
+                    {exp.subOrg.suffix}
+                  </li>
+                )}
                 {exp.bullets.map((b) => (
                   <li>{b}</li>
                 ))}
@@ -1241,18 +1265,15 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
       </section>
 
       <footer>
-        <p class="footer-note">
-          Thanks for stopping by — always open to thoughtful conversations, collaborations, and meaningful work.
-        </p>
-        <div class="footer-bar">
-          <span>© 2026 Muhammad Farkhan Maulana · farkhanmaul.id</span>
-          <span class="footer-links">
-            <a href="https://www.instagram.com/farkhanmaul/" target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href="https://x.com/farkhanmaul" target="_blank" rel="noopener noreferrer">X</a>
-            <a href="/farkhanmaul.vcf" download="Farkhan-Maulana.vcf">Save vCard</a>
-            <a href="/qr.svg" target="_blank" rel="noopener noreferrer">QR Code</a>
-          </span>
+        <p class="footer-note">Appreciate your time. Feel free to reach out anytime, ❤️</p>
+        <div class="footer-links">
+          <a href="mailto:hello@farkhanmaul.id">hello@farkhanmaul.id</a>
+          <a href="https://www.instagram.com/farkhanmaul/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://x.com/farkhanmaul" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="/farkhanmaul.vcf" download="Farkhan-Maulana.vcf">Save vCard</a>
+          <a href="/qr.svg" target="_blank" rel="noopener noreferrer">QR Code</a>
         </div>
+        <span>© 2026 Muhammad Farkhan Maulana</span>
       </footer>
     </main>
   </body>
