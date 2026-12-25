@@ -38,45 +38,54 @@ const personSchema = {
       worksFor: {
         '@type': 'Organization',
         name: 'PT. Kreditku Teknologi Indonesia (Kredinesia)',
+        url: 'https://www.kredinesia.id/',
       },
       alumniOf: [
         {
           '@type': 'CollegeOrUniversity',
           name: 'Universitas Ahmad Dahlan',
+          url: 'https://uad.ac.id/',
         },
         {
           '@type': 'EducationalOrganization',
           name: 'Bangkit Academy',
+          url: 'https://grow.google/intl/id_id/bangkit/',
         },
         {
           '@type': 'CollegeOrUniversity',
           name: 'Universitas Muhammadiyah Magelang',
+          url: 'https://unimma.ac.id/',
         },
       ],
       hasCredential: [
         {
           '@type': 'EducationalOccupationalCredential',
           name: 'Artificial Intelligence (Fresh Graduate Academy)',
+          url: 'https://digitalent.komdigi.go.id/',
           recognizedBy: { '@type': 'Organization', name: 'Digital Talent Scholarship' },
         },
         {
           '@type': 'EducationalOccupationalCredential',
           name: 'Google Project Management',
+          url: 'https://www.coursera.org/account/accomplishments/professional-cert/ALDLP5EZVXDH',
           recognizedBy: { '@type': 'Organization', name: 'Coursera' },
         },
         {
           '@type': 'EducationalOccupationalCredential',
           name: 'Google IT Support',
+          url: 'https://www.coursera.org/account/accomplishments/professional-cert/ZA6VJDBC7LMB',
           recognizedBy: { '@type': 'Organization', name: 'Coursera' },
         },
         {
           '@type': 'EducationalOccupationalCredential',
           name: 'Menjadi Google Cloud Engineer',
+          url: 'https://www.dicoding.com/certificates/QLZ9QQK39Z5D',
           recognizedBy: { '@type': 'Organization', name: 'Dicoding Indonesia' },
         },
         {
           '@type': 'EducationalOccupationalCredential',
           name: 'Architecting on AWS (Membangun Arsitektur Cloud di AWS)',
+          url: 'https://www.dicoding.com/certificates/0LZ0G51RNX65',
           recognizedBy: { '@type': 'Organization', name: 'Dicoding Indonesia' },
         },
       ],
@@ -97,6 +106,7 @@ const personSchema = {
 const experiences = [
   {
     company: 'PT. Kreditku Teknologi Indonesia (Kredinesia)',
+    url: 'https://www.kredinesia.id/',
     role: 'IT Operations · Full-time (On-site)',
     location: 'Jakarta, ID',
     period: 'Apr 2026 – Present',
@@ -111,6 +121,7 @@ const experiences = [
   },
   {
     company: 'PT. Mitra Mandiri Informatika',
+    url: 'https://mitramandiri.co.id/',
     role: 'Full Stack Developer · Full-time (Hybrid)',
     location: 'Jakarta, ID',
     period: 'Jul 2025 – Apr 2026',
@@ -124,6 +135,7 @@ const experiences = [
   },
   {
     company: 'PT. Bank Negara Indonesia (Persero) Tbk.',
+    url: 'https://www.bni.co.id/',
     role: 'Full Stack Engineer & Application Developer · Full-time (On-site)',
     location: 'Jakarta, ID',
     period: 'Nov 2024 – Aug 2025',
@@ -137,6 +149,7 @@ const experiences = [
   },
   {
     company: 'PT. Elang Mahkota Teknologi Tbk (EMTEK)',
+    url: 'https://www.emtek.co.id/',
     role: 'Software Developer · Internship (On-site)',
     location: 'Jakarta, ID',
     period: 'Aug 2023 – Dec 2023',
@@ -150,6 +163,7 @@ const experiences = [
   },
   {
     company: 'Universitas Ahmad Dahlan',
+    url: 'https://uad.ac.id/',
     role: 'Computer Lab Assistant · Part-time',
     location: 'Yogyakarta, ID',
     period: '2021 – 2022',
@@ -164,6 +178,7 @@ const experiences = [
 const education = [
   {
     institution: 'Universitas Ahmad Dahlan',
+    url: 'https://uad.ac.id/',
     program: 'Bachelor of Computer Science, Informatics',
     location: 'Yogyakarta, ID',
     period: '2020 – 2024',
@@ -175,6 +190,7 @@ const education = [
   },
   {
     institution: 'Bangkit Academy',
+    url: 'https://grow.google/intl/id_id/bangkit/',
     program: 'Cloud Computing Cohort (Google, Tokopedia, Gojek & Traveloka)',
     location: 'Remote',
     period: '2023',
@@ -185,6 +201,7 @@ const education = [
   },
   {
     institution: 'Universitas Muhammadiyah Magelang',
+    url: 'https://unimma.ac.id/',
     program: 'KMMI Cyber Security',
     location: 'Magelang, ID',
     period: '2021',
@@ -198,31 +215,36 @@ const education = [
 const certifications = [
   {
     name: 'Artificial Intelligence (Fresh Graduate Academy)',
-    issuer: 'Digital Talent Scholarship (Kominfo)',
+    issuer: 'Digital Talent Scholarship (Komdigi)',
+    url: 'https://digitalent.komdigi.go.id/',
     date: 'Issued May 2024',
     credentialId: '1957878840-3/FGA/BLSDM.Kominfo/2024',
   },
   {
     name: 'Google Project Management',
     issuer: 'Coursera',
+    url: 'https://www.coursera.org/account/accomplishments/professional-cert/ALDLP5EZVXDH',
     date: 'Issued May 2023',
     credentialId: 'ALDLP5EZVXDH',
   },
   {
     name: 'Google IT Support',
     issuer: 'Coursera',
+    url: 'https://www.coursera.org/account/accomplishments/professional-cert/ZA6VJDBC7LMB',
     date: 'Issued May 2023',
     credentialId: 'ZA6VJDBC7LMB',
   },
   {
     name: 'Menjadi Google Cloud Engineer',
     issuer: 'Dicoding Indonesia',
+    url: 'https://www.dicoding.com/certificates/QLZ9QQK39Z5D',
     date: 'Issued May 2023',
     credentialId: 'QLZ9QQK39Z5D',
   },
   {
     name: 'Architecting on AWS (Membangun Arsitektur Cloud di AWS)',
     issuer: 'Dicoding Indonesia',
+    url: 'https://www.dicoding.com/certificates/0LZ0G51RNX65',
     date: 'Issued Jan 2023',
     credentialId: '0LZ0G51RNX65',
   },
@@ -232,30 +254,33 @@ const leadership = [
   {
     role: 'Google Arcade Facilitator',
     org: 'Google Cloud Education',
+    url: 'https://cloud.google.com/edu',
     period: 'May 2024 – Jul 2024',
     desc: 'Guided 120+ Google Cloud scholarship participants across cloud, data, and AI/ML tracks, helping participants earn 240+ digital badges.',
   },
   {
     role: 'GCCF Student Mentor',
     org: 'Google Cloud Education',
+    url: 'https://cloud.google.com/edu',
     period: 'Apr 2023 – Jul 2023',
     desc: 'Mentored students enrolled in Google Cloud Computing Foundations (GCCF), tracked learning progress, and reported outcomes to program managers.',
   },
   {
     role: 'Community Specialist — Learning Support',
     org: 'Archilab Academy',
+    url: null,
     period: 'Apr 2022 – Jul 2022',
     desc: 'Distributed Data Science learning materials, supported learner Q&A, and moderated the Discord study community.',
   },
   {
     role: 'Staff of Communication & Information',
     org: 'BEM Fakultas Teknologi Industri, UAD',
+    url: 'https://uad.ac.id/',
     period: 'Feb 2021 – Feb 2022',
     desc: 'Grew Instagram audience from ~1,000 to 3,000+ followers, produced 5 Spotify podcast episodes (300+ active listeners/episode), and edited campaign videos.',
   },
 ];
 
-// Minimal monochrome inline SVG icon paths (16x16 viewBox) — 0 external requests, 0 JS
 const socialLinks = [
   {
     label: 'Email',
@@ -300,13 +325,15 @@ const socialLinks = [
     icon: 'M8 1.8A6.1 6.1 0 0 0 2.7 11l-.8 3 3.1-.8A6.1 6.1 0 1 0 8 1.8Zm3.5 8.6c-.15.42-.86.8-1.2.85-.31.05-.7.07-1.13-.07-.26-.09-.6-.2-1.03-.39-1.8-.78-2.98-2.6-3.07-2.72-.09-.12-.73-.97-.73-1.85 0-.88.46-1.31.63-1.49.16-.18.36-.22.48-.22h.34c.11 0 .26-.04.4.31.15.36.51 1.24.55 1.33.05.09.08.2.02.32-.06.12-.09.2-.18.3-.09.1-.19.23-.27.31-.09.09-.18.18-.08.36.1.18.46.76.99 1.23.68.61 1.26.8 1.44.89.18.09.28.08.39-.04.1-.12.44-.52.56-.7.12-.18.24-.15.4-.09.16.06 1.05.5 1.23.59.18.09.3.13.34.21.05.08.05.45-.1.87Z',
   },
 ];
+
+const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;try{s=localStorage.getItem(k)}catch(e){}d.dataset.theme=s==="dark"||s==="light"?s:matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#theme-btn");if(!b)return;var n=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=n;b.ariaPressed=n==="dark";try{localStorage.setItem(k,n)}catch(e){}});addEventListener("DOMContentLoaded",function(){var b=document.getElementById("theme-btn");if(b)b.ariaPressed=d.dataset.theme==="dark"})}();`;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <title>Farkhan Maulana — Software Engineer | Tech–Business Hybrid</title>
     <meta
       name="description"
@@ -337,6 +364,7 @@ const socialLinks = [
     />
     <meta name="twitter:image" content="https://farkhanmaul.id/og-image.png" />
 
+    <script is:inline set:html={themeScript} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 
     <style>
@@ -349,8 +377,25 @@ const socialLinks = [
         --muted: #52525b;
         --line: #e4e4e7;
         --line-hover: #a1a1aa;
+        --btn-hover: #27272a;
+        --backdrop: rgba(17, 17, 17, 0.45);
+        --shadow: rgba(0, 0, 0, 0.14);
         --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+      }
+
+      html[data-theme='dark'] {
+        --bg: #0c0c0d;
+        --surface: #141416;
+        --surface-2: #1e1e22;
+        --ink: #f4f4f5;
+        --ink-2: #d4d4d8;
+        --muted: #a1a1aa;
+        --line: #27272a;
+        --line-hover: #52525b;
+        --btn-hover: #e4e4e7;
+        --backdrop: rgba(0, 0, 0, 0.68);
+        --shadow: rgba(0, 0, 0, 0.5);
       }
 
       * {
@@ -369,6 +414,7 @@ const socialLinks = [
         line-height: 1.62;
         font-variant-numeric: tabular-nums;
         -webkit-font-smoothing: antialiased;
+        transition: background-color 0.2s ease, color 0.2s ease;
       }
 
       .skip {
@@ -394,6 +440,7 @@ const socialLinks = [
         position: sticky;
         top: 0;
         z-index: 10;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
       }
 
       .top-nav-inner {
@@ -426,6 +473,18 @@ const socialLinks = [
         background: var(--ink);
         color: var(--bg);
         font: 700 10px var(--mono);
+        transition: transform 0.18s ease;
+      }
+
+      .nav-brand:hover .brand-mark {
+        transform: scale(1.06);
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
       }
 
       .nav-links {
@@ -438,13 +497,70 @@ const socialLinks = [
       }
 
       .nav-links a {
+        position: relative;
         color: var(--muted);
         text-decoration: none;
         padding: 4px 0;
+        transition: color 0.16s ease;
+      }
+
+      .nav-links a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 1px;
+        height: 1px;
+        background: var(--ink);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.18s ease;
       }
 
       .nav-links a:hover {
         color: var(--ink);
+      }
+
+      .nav-links a:hover::after {
+        transform: scaleX(1);
+      }
+
+      .theme-btn {
+        display: inline-grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border-radius: 7px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--muted);
+        cursor: pointer;
+        transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+      }
+
+      .theme-btn:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+        background: var(--bg);
+        transform: translateY(-1px);
+      }
+
+      .theme-btn svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .icon-sun {
+        display: none;
+      }
+
+      html[data-theme='dark'] .icon-sun {
+        display: block;
+      }
+
+      html[data-theme='dark'] .icon-moon {
+        display: none;
       }
 
       main {
@@ -511,11 +627,13 @@ const socialLinks = [
         cursor: pointer;
         text-decoration: none;
         white-space: nowrap;
-        transition: background 0.14s ease, border-color 0.14s ease;
+        transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
       }
 
       .btn:hover {
-        background: #27272a;
+        background: var(--btn-hover);
+        border-color: var(--btn-hover);
+        transform: translateY(-1px);
       }
 
       .btn-ghost {
@@ -548,12 +666,13 @@ const socialLinks = [
         font-size: 0.82rem;
         font-weight: 500;
         text-decoration: none;
-        transition: border-color 0.14s ease, background 0.14s ease;
+        transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
       }
 
       .chip:hover {
         border-color: var(--ink);
         background: var(--bg);
+        transform: translateY(-1px);
       }
 
       .chip svg {
@@ -561,10 +680,12 @@ const socialLinks = [
         height: 14px;
         flex-shrink: 0;
         color: var(--muted);
+        transition: color 0.16s ease, transform 0.16s ease;
       }
 
       .chip:hover svg {
         color: var(--ink);
+        transform: scale(1.06);
       }
 
       a:focus-visible,
@@ -583,7 +704,7 @@ const socialLinks = [
         align-items: baseline;
         justify-content: space-between;
         gap: 12px;
-        margin: 0 0 18px;
+        margin: 0 0 20px;
         padding-bottom: 8px;
         border-bottom: 1px solid var(--line);
       }
@@ -601,18 +722,51 @@ const socialLinks = [
         color: var(--muted);
       }
 
+      /* Minimalist vertical timeline rail + dots */
       .timeline {
+        position: relative;
         display: grid;
-        gap: 24px;
+        gap: 26px;
+        padding-left: 22px;
+      }
+
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 8px;
+        bottom: 8px;
+        width: 1px;
+        background: var(--line);
       }
 
       .entry {
-        padding-left: 16px;
-        border-left: 2px solid var(--line);
+        position: relative;
       }
 
-      .entry.current {
-        border-left-color: var(--ink);
+      .entry::before {
+        content: '';
+        position: absolute;
+        left: -21px;
+        top: 7px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 1.5px solid var(--line-hover);
+        box-shadow: 0 0 0 3px var(--bg);
+        transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+      }
+
+      .entry:hover::before {
+        border-color: var(--ink);
+        transform: scale(1.18);
+      }
+
+      .entry.current::before {
+        background: var(--ink);
+        border-color: var(--ink);
+        box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--line-hover);
       }
 
       .entry-head {
@@ -629,6 +783,32 @@ const socialLinks = [
         font-weight: 700;
         letter-spacing: -0.015em;
         color: var(--ink);
+      }
+
+      .ext-link {
+        color: inherit;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 4px;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.16s ease;
+      }
+
+      .ext-link::after {
+        content: '↗';
+        font: 500 0.78em var(--mono);
+        color: var(--muted);
+        transition: transform 0.16s ease, color 0.16s ease;
+      }
+
+      .ext-link:hover {
+        border-bottom-color: var(--ink);
+      }
+
+      .ext-link:hover::after {
+        color: var(--ink);
+        transform: translate(2px, -2px);
       }
 
       .entry-sub {
@@ -692,12 +872,18 @@ const socialLinks = [
         display: flex;
         flex-direction: column;
         gap: 5px;
+        transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+      }
+
+      .card:hover {
+        border-color: var(--line-hover);
+        transform: translateY(-1px);
       }
 
       .card-title {
         font-size: 0.94rem;
         font-weight: 680;
-        line-height: 1.3;
+        line-height: 1.32;
         color: var(--ink);
       }
 
@@ -732,15 +918,27 @@ const socialLinks = [
 
       footer {
         margin-top: 48px;
-        padding-top: 18px;
+        padding-top: 20px;
         border-top: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .footer-note {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--ink-2);
+      }
+
+      .footer-bar {
         display: flex;
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
         gap: 8px 16px;
-        font-size: 0.82rem;
-        color: var(--muted);
       }
 
       .footer-links {
@@ -753,10 +951,13 @@ const socialLinks = [
         color: var(--muted);
         text-decoration: underline;
         text-underline-offset: 3px;
+        text-decoration-color: var(--line-hover);
+        transition: color 0.16s ease, text-decoration-color 0.16s ease;
       }
 
       .footer-links a:hover {
         color: var(--ink);
+        text-decoration-color: var(--ink);
       }
 
       #cv-modal {
@@ -768,11 +969,11 @@ const socialLinks = [
         border-radius: 10px;
         background: var(--bg);
         color: var(--ink);
-        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.14);
+        box-shadow: 0 18px 44px var(--shadow);
       }
 
       #cv-modal::backdrop {
-        background: rgba(17, 17, 17, 0.45);
+        background: var(--backdrop);
       }
 
       #cv-modal h2 {
@@ -800,8 +1001,11 @@ const socialLinks = [
         .card-grid {
           grid-template-columns: 1fr;
         }
-        .entry {
-          padding-left: 12px;
+        .timeline {
+          padding-left: 18px;
+        }
+        .entry::before {
+          left: -17px;
         }
       }
 
@@ -814,6 +1018,17 @@ const socialLinks = [
       }
 
       @media print {
+        :root,
+        html[data-theme='dark'] {
+          --bg: #ffffff;
+          --surface: #ffffff;
+          --surface-2: #f4f4f5;
+          --ink: #111111;
+          --ink-2: #2f2f32;
+          --muted: #52525b;
+          --line: #d4d4d8;
+          --line-hover: #a1a1aa;
+        }
         .top-nav,
         .btn,
         #cv-modal,
@@ -824,16 +1039,12 @@ const socialLinks = [
           max-width: none;
           padding: 0;
         }
-        .card {
-          background: #ffffff;
-          break-inside: avoid;
-        }
+        .card,
         .entry {
           break-inside: avoid;
         }
-        .chip {
-          background: #ffffff;
-          border-color: #d4d4d8;
+        .ext-link::after {
+          display: none;
         }
       }
     </style>
@@ -847,11 +1058,29 @@ const socialLinks = [
           <span class="brand-mark" aria-hidden="true">FM</span>
           <span>farkhanmaul.id</span>
         </a>
-        <div class="nav-links">
-          <a href="#experience">Experience</a>
-          <a href="#certifications">Certifications</a>
-          <a href="#education">Education</a>
-          <a href="#leadership">Volunteering</a>
+        <div class="nav-right">
+          <div class="nav-links">
+            <a href="#experience">Experience</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#education">Education</a>
+            <a href="#leadership">Volunteering</a>
+          </div>
+          <button
+            type="button"
+            id="theme-btn"
+            class="theme-btn"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+            title="Switch light / dark theme"
+          >
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M13.5 9.8A5.7 5.7 0 0 1 6.2 2.5a5.7 5.7 0 1 0 7.3 7.3Z" stroke-linejoin="round" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="2.8" />
+              <path d="M8 1.6v1.5M8 12.9v1.5M1.6 8h1.5M12.9 8h1.5M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1" />
+            </svg>
+          </button>
         </div>
       </div>
     </nav>
@@ -920,7 +1149,9 @@ const socialLinks = [
           {experiences.map((exp) => (
             <article class={exp.current ? 'entry current' : 'entry'}>
               <div class="entry-head">
-                <h3>{exp.company}</h3>
+                <h3>
+                  <a class="ext-link" href={exp.url} target="_blank" rel="noopener noreferrer">{exp.company}</a>
+                </h3>
                 <span class="period">{exp.period}</span>
               </div>
               <div class="entry-sub">
@@ -945,7 +1176,9 @@ const socialLinks = [
         <ul class="card-grid">
           {certifications.map((cert) => (
             <li class="card">
-              <div class="card-title">{cert.name}</div>
+              <div class="card-title">
+                <a class="ext-link" href={cert.url} target="_blank" rel="noopener noreferrer">{cert.name}</a>
+              </div>
               <p class="card-sub">{cert.issuer}</p>
               <div class="card-foot">
                 <span class="mono-meta">{cert.date}</span>
@@ -965,7 +1198,9 @@ const socialLinks = [
           {education.map((edu) => (
             <article class="entry">
               <div class="entry-head">
-                <h3>{edu.institution}</h3>
+                <h3>
+                  <a class="ext-link" href={edu.url} target="_blank" rel="noopener noreferrer">{edu.institution}</a>
+                </h3>
                 <span class="period">{edu.period}</span>
               </div>
               <div class="entry-sub">
@@ -991,7 +1226,14 @@ const socialLinks = [
           {leadership.map((item) => (
             <li class="card">
               <div class="card-title">{item.role}</div>
-              <p class="card-sub">{item.org} · <span class="mono-meta">{item.period}</span></p>
+              <p class="card-sub">
+                {item.url ? (
+                  <a class="ext-link" href={item.url} target="_blank" rel="noopener noreferrer">{item.org}</a>
+                ) : (
+                  item.org
+                )}{' '}
+                · <span class="mono-meta">{item.period}</span>
+              </p>
               <p class="card-desc">{item.desc}</p>
             </li>
           ))}
@@ -999,13 +1241,18 @@ const socialLinks = [
       </section>
 
       <footer>
-        <span>© 2026 Muhammad Farkhan Maulana · farkhanmaul.id</span>
-        <span class="footer-links">
-          <a href="https://www.instagram.com/farkhanmaul/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://x.com/farkhanmaul" target="_blank" rel="noopener noreferrer">X</a>
-          <a href="/farkhanmaul.vcf" download="Farkhan-Maulana.vcf">Save vCard</a>
-          <a href="/qr.svg" target="_blank" rel="noopener noreferrer">QR Code</a>
-        </span>
+        <p class="footer-note">
+          Thanks for stopping by — always open to thoughtful conversations, collaborations, and meaningful work.
+        </p>
+        <div class="footer-bar">
+          <span>© 2026 Muhammad Farkhan Maulana · farkhanmaul.id</span>
+          <span class="footer-links">
+            <a href="https://www.instagram.com/farkhanmaul/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://x.com/farkhanmaul" target="_blank" rel="noopener noreferrer">X</a>
+            <a href="/farkhanmaul.vcf" download="Farkhan-Maulana.vcf">Save vCard</a>
+            <a href="/qr.svg" target="_blank" rel="noopener noreferrer">QR Code</a>
+          </span>
+        </div>
       </footer>
     </main>
   </body>

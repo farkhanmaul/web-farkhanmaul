@@ -5,7 +5,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="noindex" />
     <title>404 — Not Found | farkhanmaul.id</title>
     <meta name="description" content="The requested page could not be found." />
@@ -13,6 +13,18 @@
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #111111;
+        --muted: #52525b;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c0c0d;
+          --ink: #f4f4f5;
+          --muted: #a1a1aa;
+        }
+      }
       * {
         box-sizing: border-box;
       }
@@ -20,8 +32,8 @@
       body {
         height: 100%;
         margin: 0;
-        background: #ffffff;
-        color: #111111;
+        background: var(--bg);
+        color: var(--ink);
         font-family: system-ui, -apple-system, sans-serif;
         line-height: 1.5;
       }
@@ -41,17 +53,21 @@
       p {
         margin: 0 0 16px;
         font-size: clamp(0.92rem, 2vw, 1rem);
-        color: #555555;
+        color: var(--muted);
       }
       a {
         display: inline-block;
         padding: 10px 14px;
-        color: #111111;
+        color: var(--ink);
         font-size: 0.92rem;
         text-underline-offset: 3px;
+        transition: opacity 0.16s ease;
+      }
+      a:hover {
+        opacity: 0.72;
       }
       a:focus-visible {
-        outline: 2px solid #111111;
+        outline: 2px solid var(--ink);
         outline-offset: 2px;
       }
       @media (prefers-reduced-motion: reduce) {
