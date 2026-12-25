@@ -24,6 +24,8 @@ jobs:
         run: node scripts/check-budget.mjs
       - name: Validate HTML, SEO metadata, alt-text & internal links
         run: node scripts/check-site.mjs
+      - name: Validate HTML5 & WAI-ARIA specification (html-validate)
+        run: npx --yes html-validate@9 dist/index.html dist/404.html
       - name: Dependency audit (summary)
         run: npm audit --omit=dev || true
       - name: Run Lighthouse CI (Mobile)
