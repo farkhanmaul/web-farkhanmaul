@@ -329,7 +329,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
     <title>Farkhan — M. Farkhan Maulana | Software Engineer</title>
     <meta
       name="description"
-      content="Farkhan (M. Farkhan Maulana) — Software Engineer | Tech–Business Hybrid | Enterprise Systems in Jakarta. Enterprise engineering, fintech IT operations, and AI-assisted workflows."
+      content="Farkhan (M. Farkhan Maulana) — Software Engineer & Tech–Business Hybrid in Jakarta. Enterprise systems, fintech IT operations, and AI-assisted workflows."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -474,7 +474,32 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         align-items: center;
         justify-content: space-between;
         flex-wrap: nowrap;
-        gap: 12px;
+        gap: 14px;
+      }
+
+      .home-mark {
+        display: inline-grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        text-decoration: none;
+        transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+      }
+
+      .home-mark:hover {
+        border-color: var(--line-hover);
+        background: var(--bg);
+        transform: translateY(-1px);
+      }
+
+      .home-mark svg {
+        width: 18px;
+        height: 18px;
       }
 
       .nav-links {
@@ -958,16 +983,21 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
 
       @media (max-width: 640px) {
         .top-nav-inner {
-          padding: 8px 16px;
-          gap: 10px;
+          padding: 8px 14px;
+          gap: 8px;
+        }
+        .home-mark,
+        .theme-btn {
+          width: 28px;
+          height: 28px;
+        }
+        .home-mark svg {
+          width: 16px;
+          height: 16px;
         }
         .nav-links {
-          gap: 12px;
-          font-size: 0.78rem;
-        }
-        .theme-btn {
-          width: 30px;
-          height: 30px;
+          gap: 10px;
+          font-size: 0.75rem;
         }
         main {
           padding: 28px 16px 52px;
@@ -1054,8 +1084,15 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
   <body>
     <a class="skip" href="#content">Skip to content</a>
 
-    <nav class="top-nav" aria-label="Section navigation">
+    <nav class="top-nav" aria-label="Primary navigation">
       <div class="top-nav-inner">
+        <a class="home-mark" href="/" aria-label="Home — farkhanmaul.id" title="farkhanmaul.id">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 18V6h7" />
+            <path d="M5 11.8h5.2" />
+            <path d="M12.5 18V8.5l3.2 4.3 3.3-4.3V18" />
+          </svg>
+        </a>
         <div class="nav-links">
           <a href="#experience">Experience</a>
           <a href="#courses">Courses</a>
