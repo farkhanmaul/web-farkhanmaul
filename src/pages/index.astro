@@ -1,4 +1,5 @@
 ---
+const canonical = new URL('/', Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -7,6 +8,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
     <title>farkhanmaul.id</title>
+    <meta name="description" content="Personal website of Farkhan Maul — currently under construction." />
+    <link rel="canonical" href={canonical} />
     <style>
       * {
         box-sizing: border-box;
