@@ -1,4 +1,6 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
 const canonical = new URL('/', Astro.site).toString();
 
 const personSchema = {
@@ -316,959 +318,151 @@ const socialLinks = [
     icon: 'M8 1.8A6.1 6.1 0 0 0 2.7 11l-.8 3 3.1-.8A6.1 6.1 0 1 0 8 1.8Zm3.5 8.6c-.15.42-.86.8-1.2.85-.31.05-.7.07-1.13-.07-.26-.09-.6-.2-1.03-.39-1.8-.78-2.98-2.6-3.07-2.72-.09-.12-.73-.97-.73-1.85 0-.88.46-1.31.63-1.49.16-.18.36-.22.48-.22h.34c.11 0 .26-.04.4.31.15.36.51 1.24.55 1.33.05.09.08.2.02.32-.06.12-.09.2-.18.3-.09.1-.19.23-.27.31-.09.09-.18.18-.08.36.1.18.46.76.99 1.23.68.61 1.26.8 1.44.89.18.09.28.08.39-.04.1-.12.44-.52.56-.7.12-.18.24-.15.4-.09.16.06 1.05.5 1.23.59.18.09.3.13.34.21.05.08.05.45-.1.87Z',
   },
 ];
-
-// Default always light; only switches to dark when user explicitly toggles (saved in localStorage)
-const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;try{s=localStorage.getItem(k)}catch(e){}d.dataset.theme=s==="dark"?"dark":"light";addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#theme-btn");if(!b)return;var n=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=n;b.ariaPressed=n==="dark";try{localStorage.setItem(k,n)}catch(e){}});addEventListener("DOMContentLoaded",function(){var b=document.getElementById("theme-btn");if(b)b.ariaPressed=d.dataset.theme==="dark"})}();`;
 ---
-<!doctype html>
-<html lang="en" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Farkhan — M. Farkhan Maulana | Software Engineer</title>
-    <meta
-      name="description"
-      content="Farkhan (M. Farkhan Maulana) — Software Engineer & Tech–Business Hybrid in Jakarta. Enterprise systems, fintech IT operations, and AI-assisted workflows."
-    />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="canonical" href={canonical} />
-
-    <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content="farkhanmaul.id" />
-    <meta property="og:title" content="Farkhan — M. Farkhan Maulana | Software Engineer" />
-    <meta
-      property="og:description"
-      content="Technology professional with nearly 4 years of experience across enterprise software engineering, fintech IT operations, and AI-assisted development workflows."
-    />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content="https://farkhanmaul.id/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Farkhan Maulana — Software Engineer | Tech–Business Hybrid (farkhanmaul.id)" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Farkhan — M. Farkhan Maulana | Software Engineer" />
-    <meta
-      name="twitter:description"
-      content="Software Engineer | Tech–Business Hybrid | Enterprise Systems — Jakarta, Indonesia."
-    />
-    <meta name="twitter:image" content="https://farkhanmaul.id/og-image.png" />
-
-    <script is:inline set:html={themeScript} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-
-    <style is:global>
-      :root {
-        --bg: #ffffff;
-        --surface: #fafafa;
-        --surface-2: #f4f4f5;
-        --ink: #141416;
-        --ink-2: #34343a;
-        --muted: #5b5b64;
-        --line: #e4e4e7;
-        --line-hover: #a1a1aa;
-        --btn-bg: #18181b;
-        --btn-ink: #ffffff;
-        --btn-hover: #323238;
-        --backdrop: rgba(17, 17, 17, 0.42);
-        --shadow: rgba(0, 0, 0, 0.14);
-        --pat-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23141416' stroke-opacity='.048' stroke-width='1'%3E%3Cpath d='M-10 35C20 10 50 60 80 35s50-25 70 0'/%3E%3Cpath d='M-10 105C25 80 55 130 90 105s45-25 60 0'/%3E%3Cpath d='M35-10C10 25 60 55 35 90s-25 45 0 60'/%3E%3Ccircle cx='104' cy='64' r='16'/%3E%3Cpath d='M92 18c8-6 18-6 26 0'/%3E%3C/g%3E%3C/svg%3E");
-        --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, Cambria, serif;
-        --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
-      }
-
-      /* Soft charcoal dark palette — gentle contrast, zero harshness */
-      html[data-theme='dark'] {
-        --bg: #18191c;
-        --surface: #1f2126;
-        --surface-2: #272a30;
-        --ink: #e2e4e9;
-        --ink-2: #b9bec8;
-        --muted: #8b919e;
-        --line: #2d3038;
-        --line-hover: #4c5260;
-        --btn-bg: #d7dbe2;
-        --btn-ink: #18191c;
-        --btn-hover: #eceef2;
-        --backdrop: rgba(10, 11, 14, 0.62);
-        --shadow: rgba(0, 0, 0, 0.42);
-        --pat-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23e2e4e9' stroke-opacity='.048' stroke-width='1'%3E%3Cpath d='M-10 35C20 10 50 60 80 35s50-25 70 0'/%3E%3Cpath d='M-10 105C25 80 55 130 90 105s45-25 60 0'/%3E%3Cpath d='M35-10C10 25 60 55 35 90s-25 45 0 60'/%3E%3Ccircle cx='104' cy='64' r='16'/%3E%3Cpath d='M92 18c8-6 18-6 26 0'/%3E%3C/g%3E%3C/svg%3E");
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        scrollbar-width: thin;
-        scrollbar-color: var(--line-hover) transparent;
-      }
-
-      ::-webkit-scrollbar {
-        width: 7px;
-        height: 7px;
-      }
-
-      ::-webkit-scrollbar-track {
-        background: transparent;
-      }
-
-      ::-webkit-scrollbar-thumb {
-        background: var(--line);
-        border-radius: 999px;
-      }
-
-      ::-webkit-scrollbar-thumb:hover {
-        background: var(--line-hover);
-      }
-
-      body {
-        margin: 0;
-        background-color: var(--bg);
-        background-image: var(--pat-url);
-        background-size: 140px 140px;
-        color: var(--ink);
-        font-family: var(--sans);
-        line-height: 1.64;
-        font-variant-numeric: tabular-nums;
-        -webkit-font-smoothing: antialiased;
-        overflow-x: clip;
-        transition: background-color 0.2s ease, color 0.2s ease;
-      }
-
-      .skip {
-        position: absolute;
-        left: -9999px;
-      }
-
-      .skip:focus {
-        left: 16px;
-        top: 12px;
-        z-index: 100;
-        padding: 8px 12px;
-        background: var(--btn-bg);
-        color: var(--btn-ink);
-        text-decoration: none;
-        font-size: 0.875rem;
-        border-radius: 6px;
-      }
-
-      .top-nav {
-        border-bottom: 1px solid var(--line);
-        background: var(--bg);
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        transition: background-color 0.2s ease, border-color 0.2s ease;
-      }
-
-      .top-nav-inner {
-        max-width: 780px;
-        margin: 0 auto;
-        padding: 10px 20px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: nowrap;
-        gap: 14px;
-      }
-
-      .home-mark {
-        display: inline-grid;
-        place-items: center;
-        width: 32px;
-        height: 32px;
-        flex-shrink: 0;
-        border-radius: 8px;
-        border: 1px solid var(--line);
-        background: var(--surface);
-        color: var(--ink);
-        text-decoration: none;
-        transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
-      }
-
-      .home-mark:hover {
-        border-color: var(--line-hover);
-        background: var(--bg);
-        transform: translateY(-1px);
-      }
-
-      .home-mark svg {
-        width: 18px;
-        height: 18px;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        flex-wrap: nowrap;
-        gap: 18px;
-        min-width: 0;
-        overflow-x: auto;
-        scrollbar-width: none;
-        white-space: nowrap;
-        font-size: 0.84rem;
-        font-weight: 500;
-      }
-
-      .nav-links::-webkit-scrollbar {
-        display: none;
-      }
-
-      .nav-links a {
-        position: relative;
-        color: var(--muted);
-        text-decoration: none;
-        padding: 4px 0;
-        transition: color 0.16s ease;
-      }
-
-      .nav-links a::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 1px;
-        height: 1px;
-        background: var(--ink);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.18s ease;
-      }
-
-      .nav-links a:hover {
-        color: var(--ink);
-      }
-
-      .nav-links a:hover::after {
-        transform: scaleX(1);
-      }
-
-      .theme-btn {
-        display: inline-grid;
-        place-items: center;
-        width: 32px;
-        height: 32px;
-        flex-shrink: 0;
-        padding: 0;
-        border-radius: 7px;
-        border: 1px solid var(--line);
-        background: var(--surface);
-        color: var(--muted);
-        cursor: pointer;
-        transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
-      }
-
-      .theme-btn:hover {
-        border-color: var(--line-hover);
-        color: var(--ink);
-        background: var(--bg);
-        transform: translateY(-1px);
-      }
-
-      .theme-btn svg {
-        width: 15px;
-        height: 15px;
-      }
-
-      .icon-sun {
-        display: none;
-      }
-
-      html[data-theme='dark'] .icon-sun {
-        display: block;
-      }
-
-      html[data-theme='dark'] .icon-moon {
-        display: none;
-      }
-
-      main {
-        max-width: 780px;
-        margin: 0 auto;
-        padding: clamp(36px, 6vw, 60px) 20px 64px;
-      }
-
-      header.hero {
-        padding-bottom: 30px;
-        margin-bottom: 38px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .hero-top {
-        margin-bottom: 18px;
-      }
-
-      h1 {
-        margin: 0;
-        font-family: var(--serif);
-        font-size: clamp(2.15rem, 5.2vw, 2.75rem);
-        font-weight: 600;
-        letter-spacing: -0.025em;
-        line-height: 1.04;
-      }
-
-      .name-ornament {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        margin: 8px 0 10px;
-      }
-
-      .name-ornament::before {
-        content: '';
-        width: 18px;
-        height: 1px;
-        background: var(--line-hover);
-      }
-
-      .name-ornament::after {
-        content: '✦';
-        font-size: 0.62rem;
-        color: var(--line-hover);
-        line-height: 1;
-      }
-
-      .fullname {
-        margin: 0;
-        font-size: 0.9rem;
-        font-weight: 500;
-        color: var(--muted);
-        letter-spacing: 0.01em;
-      }
-
-      .role-line {
-        margin: 0;
-        font: 500 0.8rem var(--mono);
-        color: var(--ink-2);
-      }
-
-      .intro-lead {
-        margin: 0 0 14px;
-        max-width: 64ch;
-        font-size: 1rem;
-        font-weight: 460;
-        color: var(--ink-2);
-        line-height: 1.62;
-      }
-
-      .openness {
-        margin: 0 0 20px;
-        font: 500 0.8rem var(--mono);
-        color: var(--muted);
-      }
-
-      .social-grid {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        min-height: 32px;
-        padding: 5px 10px;
-        border-radius: 6px;
-        border: 1px solid var(--line);
-        background: var(--surface);
-        color: var(--ink);
-        font-size: 0.82rem;
-        font-weight: 500;
-        text-decoration: none;
-        transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
-      }
-
-      .chip:hover {
-        border-color: var(--line-hover);
-        background: var(--bg);
-        transform: translateY(-1px);
-      }
-
-      .chip svg {
-        width: 14px;
-        height: 14px;
-        flex-shrink: 0;
-        color: var(--muted);
-        transition: color 0.16s ease, transform 0.16s ease;
-      }
-
-      .chip:hover svg {
-        color: var(--ink);
-        transform: scale(1.06);
-      }
-
-      a:focus-visible,
-      button:focus-visible {
-        outline: 2px solid var(--ink);
-        outline-offset: 2px;
-      }
-
-      section {
-        margin-bottom: 40px;
-        scroll-margin-top: 64px;
-      }
-
-      .section-head {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 12px;
-        margin: 0 0 20px;
-        padding-bottom: 8px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      h2 {
-        margin: 0;
-        font: 700 0.77rem var(--mono);
-        text-transform: uppercase;
-        letter-spacing: 0.09em;
-        color: var(--muted);
-      }
-
-      .section-count {
-        font: 500 0.75rem var(--mono);
-        color: var(--muted);
-      }
-
-      .timeline {
-        position: relative;
-        display: grid;
-        gap: 26px;
-        padding-left: 22px;
-      }
-
-      .timeline::before {
-        content: '';
-        position: absolute;
-        left: 4px;
-        top: 8px;
-        bottom: 8px;
-        width: 1px;
-        background: var(--line);
-      }
-
-      .entry {
-        position: relative;
-      }
-
-      .entry::before {
-        content: '';
-        position: absolute;
-        left: -21px;
-        top: 7px;
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: var(--bg);
-        border: 1.5px solid var(--line-hover);
-        box-shadow: 0 0 0 3px var(--bg);
-        transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
-      }
-
-      .entry:hover::before {
-        border-color: var(--ink);
-        transform: scale(1.18);
-      }
-
-      .entry.current::before {
-        background: var(--ink);
-        border-color: var(--ink);
-        box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--line-hover);
-      }
-
-      .entry-head {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 6px 14px;
-        flex-wrap: wrap;
-      }
-
-      .entry h3 {
-        margin: 0;
-        font-size: 1.01rem;
-        font-weight: 700;
-        letter-spacing: -0.015em;
-        color: var(--ink);
-      }
-
-      .ext-link {
-        color: inherit;
-        text-decoration: none;
-        display: inline;
-        border-bottom: 1px solid transparent;
-        transition: border-color 0.16s ease;
-      }
-
-      .ext-link::after {
-        content: ' ↗';
-        display: inline-block;
-        margin-left: 2px;
-        font: 500 0.78em var(--mono);
-        color: var(--muted);
-        transition: transform 0.16s ease, color 0.16s ease;
-      }
-
-      .ext-link:hover {
-        border-bottom-color: var(--ink);
-      }
-
-      .ext-link:hover::after {
-        color: var(--ink);
-        transform: translate(2px, -2px);
-      }
-
-      .inline-link {
-        color: var(--ink);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        text-decoration-color: var(--line-hover);
-        transition: text-decoration-color 0.16s ease;
-      }
-
-      .inline-link:hover {
-        text-decoration-color: var(--ink);
-      }
-
-      .entry-sub {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 6px 14px;
-        flex-wrap: wrap;
-        margin-top: 3px;
-        font-size: 0.9rem;
-        color: var(--ink-2);
-      }
-
-      .period {
-        font: 500 0.75rem var(--mono);
-        color: var(--muted);
-        background: var(--surface-2);
-        padding: 2px 7px;
-        border-radius: 4px;
-        white-space: nowrap;
-      }
-
-      .entry.current .period {
-        background: var(--btn-bg);
-        color: var(--btn-ink);
-      }
-
-      .mono-meta {
-        font: 500 0.78rem var(--mono);
-        color: var(--muted);
-        white-space: nowrap;
-      }
-
-      .bullets {
-        margin: 10px 0 0;
-        padding-left: 16px;
-        display: grid;
-        gap: 6px;
-        font-size: 0.92rem;
-        color: var(--ink-2);
-      }
-
-      .bullets li::marker {
-        color: var(--line-hover);
-      }
-
-      .card-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .card {
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--surface);
-        padding: 14px 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
-      }
-
-      .card:hover {
-        border-color: var(--line-hover);
-        transform: translateY(-1px);
-      }
-
-      .card-title {
-        font-size: 0.94rem;
-        font-weight: 680;
-        line-height: 1.32;
-        color: var(--ink);
-      }
-
-      .card-sub {
-        font-size: 0.85rem;
-        color: var(--ink-2);
-        margin: 0;
-      }
-
-      .card-desc {
-        font-size: 0.86rem;
-        color: var(--muted);
-        margin: 3px 0 0;
-        line-height: 1.52;
-      }
-
-      .card-foot {
-        margin-top: auto;
-        padding-top: 6px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 4px 10px;
-      }
-
-      .cred-id {
-        font: 400 0.72rem var(--mono);
-        color: var(--muted);
-        overflow-wrap: anywhere;
-      }
-
-      footer {
-        margin-top: 52px;
-        padding-top: 24px;
-        border-top: 1px solid var(--line);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 10px;
-        font-size: 0.82rem;
-        color: var(--muted);
-      }
-
-      .footer-note {
-        margin: 0;
-        font-size: 0.9rem;
-        color: var(--ink-2);
-      }
-
-      .footer-links {
-        display: flex;
-        justify-content: center;
-        gap: 14px;
-        flex-wrap: wrap;
-      }
-
-      .footer-links a {
-        color: var(--muted);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        text-decoration-color: var(--line-hover);
-        transition: color 0.16s ease, text-decoration-color 0.16s ease;
-      }
-
-      .footer-links a:hover {
-        color: var(--ink);
-        text-decoration-color: var(--ink);
-      }
-
-      @media (max-width: 640px) {
-        .top-nav-inner {
-          padding: 8px 14px;
-          gap: 8px;
-        }
-        .home-mark,
-        .theme-btn {
-          width: 28px;
-          height: 28px;
-        }
-        .home-mark svg {
-          width: 16px;
-          height: 16px;
-        }
-        .nav-links {
-          gap: 10px;
-          font-size: 0.75rem;
-        }
-        main {
-          padding: 28px 16px 52px;
-        }
-        .role-line,
-        .openness {
-          font-size: 0.76rem;
-          line-height: 1.55;
-        }
-        .social-grid {
-          gap: 6px;
-        }
-        .chip {
-          font-size: 0.79rem;
-          padding: 5px 9px;
-        }
-        .card-grid {
-          grid-template-columns: 1fr;
-        }
-        .timeline {
-          padding-left: 18px;
-          gap: 22px;
-        }
-        .entry::before {
-          left: -17px;
-        }
-        .entry-head {
-          flex-direction: column;
-          gap: 6px;
-        }
-        .entry-sub {
-          flex-direction: column;
-          gap: 2px;
-        }
-        .bullets {
-          font-size: 0.89rem;
-        }
-        .footer-links {
-          gap: 8px 12px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          scroll-behavior: auto !important;
-          transition: none !important;
-          animation: none !important;
-        }
-      }
-
-      @media print {
-        :root,
-        html[data-theme='dark'] {
-          --bg: #ffffff;
-          --surface: #ffffff;
-          --surface-2: #f4f4f5;
-          --ink: #141416;
-          --ink-2: #34343a;
-          --muted: #5b5b64;
-          --line: #d4d4d8;
-          --line-hover: #a1a1aa;
-          --btn-bg: #18181b;
-          --btn-ink: #ffffff;
-          --pat-url: none;
-        }
-        .top-nav,
-        footer {
-          display: none !important;
-        }
-        main {
-          max-width: none;
-          padding: 0;
-        }
-        .card,
-        .entry {
-          break-inside: avoid;
-        }
-        .ext-link::after {
-          display: none;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <a class="skip" href="#content">Skip to content</a>
-
-    <nav class="top-nav" aria-label="Primary navigation">
-      <div class="top-nav-inner">
-        <a class="home-mark" href="/" aria-label="Home — farkhanmaul.id" title="farkhanmaul.id">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 18V6h7" />
-            <path d="M5 11.8h5.2" />
-            <path d="M12.5 18V8.5l3.2 4.3 3.3-4.3V18" />
-          </svg>
-        </a>
-        <div class="nav-links">
-          <a href="#experience">Experience</a>
-          <a href="#courses">Courses</a>
-          <a href="#education">Education</a>
-          <a href="#leadership">Volunteering</a>
-        </div>
-        <button
-          type="button"
-          id="theme-btn"
-          class="theme-btn"
-          aria-label="Toggle dark mode"
-          aria-pressed="false"
-          title="Switch light / dark theme"
-        >
-          <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-            <path d="M13.5 9.8A5.7 5.7 0 0 1 6.2 2.5a5.7 5.7 0 1 0 7.3 7.3Z" stroke-linejoin="round" />
-          </svg>
-          <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
-            <circle cx="8" cy="8" r="2.8" />
-            <path d="M8 1.6v1.5M8 12.9v1.5M1.6 8h1.5M12.9 8h1.5M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1" />
-          </svg>
-        </button>
+<BaseLayout
+  title="Farkhan — M. Farkhan Maulana | Software Engineer"
+  description="Farkhan (M. Farkhan Maulana) — Software Engineer & Tech–Business Hybrid in Jakarta. Enterprise systems, fintech IT operations, and AI-assisted workflows."
+  path="/"
+  activeNav="home"
+  ogType="profile"
+  schema={personSchema}
+>
+  <header class="hero">
+    <div class="hero-top">
+      <h1>Farkhan</h1>
+      <div class="name-ornament">
+        <p class="fullname">M. Farkhan Maulana</p>
       </div>
+      <p class="role-line">Software Engineer · Tech–Business Hybrid · Enterprise Systems · Jakarta</p>
+    </div>
+
+    <p class="intro-lead">
+      I bridge software engineering and business operations — building, analyzing, and keeping enterprise systems
+      dependable through pragmatic engineering and AI-assisted workflows.
+    </p>
+
+    <p class="openness">Open to software engineering, IT operations &amp; tech–business collaborations · Jakarta or remote</p>
+
+    <nav class="social-grid" aria-label="Contact and profile links">
+      {socialLinks.map((link) => (
+        <a
+          class="chip"
+          href={link.href}
+          target={link.external ? '_blank' : undefined}
+          rel={link.external ? 'noopener noreferrer' : undefined}
+        >
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d={link.icon} />
+          </svg>
+          <span>{link.label}</span>
+        </a>
+      ))}
     </nav>
+  </header>
 
-    <main id="content">
-      <header class="hero">
-        <div class="hero-top">
-          <h1>Farkhan</h1>
-          <div class="name-ornament">
-            <p class="fullname">M. Farkhan Maulana</p>
+  <section id="experience" aria-labelledby="experience-heading">
+    <div class="section-head">
+      <h2 id="experience-heading">Experience</h2>
+      <span class="section-count">{experiences.length} roles</span>
+    </div>
+    <div class="timeline">
+      {experiences.map((exp) => (
+        <article class={exp.current ? 'entry current' : 'entry'}>
+          <div class="entry-head">
+            <h3>
+              <a class="ext-link" href={exp.url} target="_blank" rel="noopener noreferrer">{exp.company}</a>
+            </h3>
+            <span class="period">{exp.period}</span>
           </div>
-          <p class="role-line">Software Engineer · Tech–Business Hybrid · Enterprise Systems · Jakarta</p>
-        </div>
+          <div class="entry-sub">
+            <span>
+              {exp.role}
+              {exp.placedAt && (
+                <>
+                  {' · Placed at '}
+                  <a class="inline-link" href={exp.placedAt.url} target="_blank" rel="noopener noreferrer">
+                    {exp.placedAt.name}
+                  </a>
+                </>
+              )}
+            </span>
+            <span class="mono-meta">{exp.location}</span>
+          </div>
+          <ul class="bullets">
+            {exp.bullets.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
 
-        <p class="intro-lead">
-          I bridge software engineering and business operations — building, analyzing, and keeping enterprise systems
-          dependable through pragmatic engineering and AI-assisted workflows.
-        </p>
+  <section id="courses" aria-labelledby="courses-heading">
+    <div class="section-head">
+      <h2 id="courses-heading">Courses &amp; Training</h2>
+      <span class="section-count">{courses.length} programs</span>
+    </div>
+    <ul class="card-grid">
+      {courses.map((course) => (
+        <li class="card">
+          <div class="card-title">
+            <a class="ext-link" href={course.url} target="_blank" rel="noopener noreferrer">{course.name}</a>
+          </div>
+          <p class="card-sub">{course.issuer}</p>
+          <div class="card-foot">
+            <span class="mono-meta">{course.date}</span>
+            <span class="cred-id">ID: {course.credentialId}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-        <p class="openness">Open to software engineering, IT operations &amp; tech–business collaborations · Jakarta or remote</p>
+  <section id="education" aria-labelledby="education-heading">
+    <div class="section-head">
+      <h2 id="education-heading">Education &amp; Programs</h2>
+      <span class="section-count">{education.length} entries</span>
+    </div>
+    <div class="timeline">
+      {education.map((edu) => (
+        <article class="entry">
+          <div class="entry-head">
+            <h3>
+              <a class="ext-link" href={edu.url} target="_blank" rel="noopener noreferrer">{edu.institution}</a>
+            </h3>
+            <span class="period">{edu.period}</span>
+          </div>
+          <div class="entry-sub">
+            <span>{edu.program}</span>
+            <span class="mono-meta">{edu.location}</span>
+          </div>
+          <ul class="bullets">
+            {edu.bullets.map((b) => (
+              <li>{b}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
 
-        <nav class="social-grid" aria-label="Contact and profile links">
-          {socialLinks.map((link) => (
-            <a
-              class="chip"
-              href={link.href}
-              target={link.external ? '_blank' : undefined}
-              rel={link.external ? 'noopener noreferrer' : undefined}
-            >
-              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d={link.icon} />
-              </svg>
-              <span>{link.label}</span>
-            </a>
-          ))}
-        </nav>
-      </header>
-
-      <section id="experience" aria-labelledby="experience-heading">
-        <div class="section-head">
-          <h2 id="experience-heading">Experience</h2>
-          <span class="section-count">{experiences.length} roles</span>
-        </div>
-        <div class="timeline">
-          {experiences.map((exp) => (
-            <article class={exp.current ? 'entry current' : 'entry'}>
-              <div class="entry-head">
-                <h3>
-                  <a class="ext-link" href={exp.url} target="_blank" rel="noopener noreferrer">{exp.company}</a>
-                </h3>
-                <span class="period">{exp.period}</span>
-              </div>
-              <div class="entry-sub">
-                <span>
-                  {exp.role}
-                  {exp.placedAt && (
-                    <>
-                      {' · Placed at '}
-                      <a class="inline-link" href={exp.placedAt.url} target="_blank" rel="noopener noreferrer">
-                        {exp.placedAt.name}
-                      </a>
-                    </>
-                  )}
-                </span>
-                <span class="mono-meta">{exp.location}</span>
-              </div>
-              <ul class="bullets">
-                {exp.bullets.map((b) => (
-                  <li>{b}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="courses" aria-labelledby="courses-heading">
-        <div class="section-head">
-          <h2 id="courses-heading">Courses &amp; Training</h2>
-          <span class="section-count">{courses.length} programs</span>
-        </div>
-        <ul class="card-grid">
-          {courses.map((course) => (
-            <li class="card">
-              <div class="card-title">
-                <a class="ext-link" href={course.url} target="_blank" rel="noopener noreferrer">{course.name}</a>
-              </div>
-              <p class="card-sub">{course.issuer}</p>
-              <div class="card-foot">
-                <span class="mono-meta">{course.date}</span>
-                <span class="cred-id">ID: {course.credentialId}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="education" aria-labelledby="education-heading">
-        <div class="section-head">
-          <h2 id="education-heading">Education &amp; Programs</h2>
-          <span class="section-count">{education.length} entries</span>
-        </div>
-        <div class="timeline">
-          {education.map((edu) => (
-            <article class="entry">
-              <div class="entry-head">
-                <h3>
-                  <a class="ext-link" href={edu.url} target="_blank" rel="noopener noreferrer">{edu.institution}</a>
-                </h3>
-                <span class="period">{edu.period}</span>
-              </div>
-              <div class="entry-sub">
-                <span>{edu.program}</span>
-                <span class="mono-meta">{edu.location}</span>
-              </div>
-              <ul class="bullets">
-                {edu.bullets.map((b) => (
-                  <li>{b}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="leadership" aria-labelledby="leadership-heading">
-        <div class="section-head">
-          <h2 id="leadership-heading">Volunteering &amp; Mentorship</h2>
-          <span class="section-count">{leadership.length} roles</span>
-        </div>
-        <ul class="card-grid">
-          {leadership.map((item) => (
-            <li class="card">
-              <div class="card-title">{item.role}</div>
-              <p class="card-sub">
-                <a class="ext-link" href={item.url} target="_blank" rel="noopener noreferrer">{item.org}</a> ·{' '}
-                <span class="mono-meta">{item.period}</span>
-              </p>
-              <p class="card-desc">{item.desc}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <footer>
-        <p class="footer-note">Appreciate your time. Feel free to reach out anytime, ❤️</p>
-        <div class="footer-links">
-          <a href="mailto:hello@farkhanmaul.id">hello@farkhanmaul.id</a>
-          <a href="https://www.instagram.com/farkhanmaul/" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://x.com/farkhanmaul" target="_blank" rel="noopener noreferrer">X</a>
-          <a href="/farkhanmaul.vcf" download="Farkhan-Maulana.vcf">Save vCard</a>
-          <a href="/qr.svg" target="_blank" rel="noopener noreferrer">QR Code</a>
-        </div>
-        <span>© 2026 M. Farkhan Maulana</span>
-      </footer>
-    </main>
-  </body>
-</html>
+  <section id="leadership" aria-labelledby="leadership-heading">
+    <div class="section-head">
+      <h2 id="leadership-heading">Volunteering &amp; Mentorship</h2>
+      <span class="section-count">{leadership.length} roles</span>
+    </div>
+    <ul class="card-grid">
+      {leadership.map((item) => (
+        <li class="card">
+          <div class="card-title">{item.role}</div>
+          <p class="card-sub">
+            <a class="ext-link" href={item.url} target="_blank" rel="noopener noreferrer">{item.org}</a> ·{' '}
+            <span class="mono-meta">{item.period}</span>
+          </p>
+          <p class="card-desc">{item.desc}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

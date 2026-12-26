@@ -1,0 +1,115 @@
+---
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  activeNav: 'home' | 'projects' | 'uses' | 'now';
+  ogType?: string;
+  schema?: Record<string, unknown>;
+  compact?: boolean;
+}
+
+const {
+  title,
+  description,
+  path,
+  activeNav,
+  ogType = 'website',
+  schema,
+  compact = false,
+} = Astro.props;
+
+const canonical = new URL(path, Astro.site).toString();
+
+// Exact inline script matching CSP SHA-256 hash in public/_headers
+const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;try{s=localStorage.getItem(k)}catch(e){}d.dataset.theme=s==="dark"?"dark":"light";addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#theme-btn");if(!b)return;var n=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=n;b.ariaPressed=n==="dark";try{localStorage.setItem(k,n)}catch(e){}});addEventListener("DOMContentLoaded",function(){var b=document.getElementById("theme-btn");if(b)b.ariaPressed=d.dataset.theme==="dark"})}();`;
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="farkhanmaul.id" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://farkhanmaul.id/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Farkhan Maulana — Software Engineer | Tech–Business Hybrid (farkhanmaul.id)" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://farkhanmaul.id/og-image.png" />
+
+    <script is:inline set:html={themeScript} />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <nav class="top-nav" aria-label="Primary navigation">
+      <div class="top-nav-inner">
+        <a class="home-mark" href="/" aria-label="Home — farkhanmaul.id" title="farkhanmaul.id">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 18V6h7" />
+            <path d="M5 11.8h5.2" />
+            <path d="M12.5 18V8.5l3.2 4.3 3.3-4.3V18" />
+          </svg>
+        </a>
+        <div class="nav-links">
+          <a href="/" aria-current={activeNav === 'home' ? 'page' : undefined}>Home</a>
+          <a href="/projects/" aria-current={activeNav === 'projects' ? 'page' : undefined}>Projects</a>
+          <a href="/uses/" aria-current={activeNav === 'uses' ? 'page' : undefined}>Uses</a>
+          <a href="/now/" aria-current={activeNav === 'now' ? 'page' : undefined}>
+            <span class="nav-now-dot" aria-hidden="true"></span>Now
+          </a>
+        </div>
+        <button
+          type="button"
+          id="theme-btn"
+          class="theme-btn"
+          aria-label="Toggle dark mode"
+          aria-pressed="false"
+          title="Switch light / dark theme"
+        >
+          <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M13.5 9.8A5.7 5.7 0 0 1 6.2 2.5a5.7 5.7 0 1 0 7.3 7.3Z" stroke-linejoin="round" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.8" />
+            <path d="M8 1.6v1.5M8 12.9v1.5M1.6 8h1.5M12.9 8h1.5M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <main id="content" class={compact ? 'compact-main' : undefined}>
+      <slot />
+
+      <footer class={compact ? 'compact-footer' : undefined}>
+        {!compact && <p class="footer-note">Appreciate your time. Feel free to reach out anytime, ❤️</p>}
+        <div class="footer-links">
+          <a href="mailto:hello@farkhanmaul.id">hello@farkhanmaul.id</a>
+          <a href="https://www.instagram.com/farkhanmaul/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://x.com/farkhanmaul" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="/farkhanmaul.vcf" download="Farkhan-Maulana.vcf">Save vCard</a>
+          <a href="/qr.svg" target="_blank" rel="noopener noreferrer">QR Code</a>
+        </div>
+        <span>© 2026 M. Farkhan Maulana</span>
+      </footer>
+    </main>
+  </body>
+</html>

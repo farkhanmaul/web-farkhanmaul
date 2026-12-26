@@ -1,0 +1,263 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const site = new URL('/', Astro.site).toString();
+const canonical = new URL('/projects/', Astro.site).toString();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${canonical}#page`,
+      url: canonical,
+      name: 'Projects — Farkhan Maulana',
+      description: 'Selected public GitHub repositories by M. Farkhan Maulana with expandable README summaries.',
+      isPartOf: { '@id': `${site}#website` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: canonical },
+      ],
+    },
+  ],
+};
+
+interface Project {
+  name: string;
+  repo: string;
+  lang: string;
+  tagline: string;
+  live?: string;
+  readmeLabel: string;
+  summary: string;
+  highlights: string[];
+  stack: string;
+}
+
+const projects: Project[] = [
+  {
+    name: 'web-farkhanmaul',
+    repo: 'https://github.com/farkhanmaul/web-farkhanmaul',
+    lang: 'Astro',
+    tagline: 'Personal CV & portfolio website — zero-JS static Astro site on Cloudflare Pages.',
+    live: 'https://farkhanmaul.id',
+    readmeLabel: 'README.md',
+    summary:
+      'Built with Astro 7 static output and hosted on Cloudflare Pages with automated Lighthouse CI (100/100/100/100), HTML5 validation, and strict CSP/HSTS security headers.',
+    highlights: [
+      'Zero external first-party JS and sub-10 KB compressed HTML pages.',
+      'Structured JSON-LD (Person, ProfilePage, WebSite, BreadcrumbList), sitemap, robots.txt, and security.txt.',
+      'Automated GitHub Actions CI verifying performance budgets, links, and Mobile/Desktop Lighthouse scores.',
+    ],
+    stack: 'Astro 7 · TypeScript · Cloudflare Pages · GitHub Actions · Lighthouse CI',
+  },
+  {
+    name: 'gymlog',
+    repo: 'https://github.com/farkhanmaul/gymlog',
+    lang: 'JavaScript',
+    tagline: 'Static personal gym log, body composition dashboard, and CrossFit/Hyrox reference.',
+    live: 'http://uratnadi.id',
+    readmeLabel: 'README.md',
+    summary:
+      'A static training dashboard using a normalized v1 JSON workout contract as the single source of truth, paired with benchmark goal qualification and regression tests.',
+    highlights: [
+      'Validates and normalizes workout payloads in pages/workout-core.js (sets, kg, reps, duration, meters).',
+      'Separates warm-up sets from trends while keeping full history and exact exercise-name goal matching.',
+      'Includes automated Node test suite (node --test scripts/*.test.mjs) covering goal qualification and coverage.',
+    ],
+    stack: 'JavaScript · HTML/CSS · Normalized JSON Contract · Node Test Runner',
+  },
+  {
+    name: 'Freshcan/cc-backend',
+    repo: 'https://github.com/Freshcan/cc-backend',
+    lang: 'Node.js · GCP',
+    tagline: 'Bangkit Academy Capstone — Cloud REST API connecting ML and Android clients on GCP.',
+    readmeLabel: 'README.md',
+    summary:
+      'RESTful backend service deployed on Google Cloud Run and backed by Google Cloud SQL to bridge the Freshcan mobile app with its machine learning freshness classification service.',
+    highlights: [
+      'Authentication endpoints (/register, login, token-based auth) and user profile management.',
+      'Containerized cloud deployment on Google Cloud Run with managed Google Cloud SQL database.',
+      'Documented request/response JSON contracts for Android Kotlin and ML engineering teammates.',
+    ],
+    stack: 'Node.js · Express · Google Cloud Run · Cloud SQL · REST API',
+  },
+  {
+    name: 'homebase',
+    repo: 'https://github.com/farkhanmaul/homebase',
+    lang: 'TypeScript',
+    tagline: 'Interactive pixel-art virtual office hangout prototype with chat, status, and PocketBase.',
+    readmeLabel: 'README.md',
+    summary:
+      'Prototype virtual office room featuring six avatars, spot movement, live status updates, local chat, and a verified PocketBase 0.40.4 backend with session-lease endpoints.',
+    highlights: [
+      'Deterministic backend setup with SHA-256 checksum verification for PocketBase binary and migrations/hooks.',
+      'Session API (/api/office/claim, heartbeat, release, messages) with 90-second lease TTL and rate limits.',
+      'Integration tests written in Python stdlib verifying claims, origins, and security boundaries.',
+    ],
+    stack: 'TypeScript · Next.js / Vinext · PocketBase · REST API',
+  },
+  {
+    name: 'note-balungpisah',
+    repo: 'https://github.com/farkhanmaul/note-balungpisah',
+    lang: 'Security & Docs',
+    tagline: 'Public architecture analysis, issue reports, and LLM gateway security audit notes.',
+    readmeLabel: 'SECURITY_AUDIT_REPORT.md',
+    summary:
+      'Comprehensive technical review and security audit across 10 public repositories of the Balung Pisah open civic platform, covering auth, SQL parameterization, and LLM routing.',
+    highlights: [
+      'Audited Logto OIDC authentication, secret management, field-level encryption, and LLM gateway policies.',
+      'Documented architecture foundation analysis plus structured issue reports (routing, category, profile UX).',
+      'Categorized findings by severity (0 Critical, 0 High, 2 Medium recommendations, 3 Low improvements).',
+    ],
+    stack: 'Markdown · Security Audit · OIDC · Architecture Analysis',
+  },
+  {
+    name: 'note-comptia',
+    repo: 'https://github.com/farkhanmaul/note-comptia',
+    lang: 'Next.js · React',
+    tagline: 'CompTIA Tech+ interactive study and exam preparation lab.',
+    readmeLabel: 'Repository Overview',
+    summary:
+      'Interactive study workspace built to organize CompTIA Tech+ objectives, review cards, and exam prep notes using modern React 19 and Cloudflare-ready Vinext tooling.',
+    highlights: [
+      'Modular app/ and components/ layout backed by structured study datasets in data/.',
+      'Configured for Vite 8 + Vinext build pipeline and Wrangler deployment on Cloudflare.',
+      'Designed for fast self-testing across IT fundamentals, infrastructure, software, and security topics.',
+    ],
+    stack: 'Next.js 16 · React 19 · Vite 8 · Vinext · Cloudflare Wrangler',
+  },
+  {
+    name: 'vibe-movie-db',
+    repo: 'https://github.com/farkhanmaul/vibe-movie-db',
+    lang: 'React · TMDB',
+    tagline: 'Responsive movie & TV database portal powered by The Movie Database (TMDB) API.',
+    live: 'https://farkhanmaul.github.io/vibe-movie-db/',
+    readmeLabel: 'README.md',
+    summary:
+      'Modern React web app for discovering trending movies, TV shows, seasons, and cast/crew profiles with cinematic hero sections, debounced multi-search, and dark/light mode.',
+    highlights: [
+      'Real-time debounced multi-search (500 ms) across movies, TV series, and cast/crew.',
+      'Detailed title pages covering trailers, genres, production companies, seasons, and cast pages.',
+      'Component code splitting, lazy-loaded images, and HashRouter setup optimized for GitHub Pages.',
+    ],
+    stack: 'React · JavaScript · TMDB REST API · GitHub Pages',
+  },
+  {
+    name: 'learn-notes-v2',
+    repo: 'https://github.com/farkhanmaul/learn-notes-v2',
+    lang: 'Node.js · PostgreSQL',
+    tagline: 'Advanced Notes REST API with JWT authentication, PostgreSQL migrations, and RabbitMQ.',
+    readmeLabel: 'Repository Overview',
+    summary:
+      'Production-style Node.js backend service implementing JWT auth, Joi payload validation, relational migrations with node-pg-migrate, and asynchronous message queueing.',
+    highlights: [
+      'Hapi.js server with @hapi/jwt authentication, bcrypt password hashing, and Joi schema validation.',
+      'Versioned PostgreSQL schema migrations via node-pg-migrate and pg driver.',
+      'Message broker integration with amqplib (RabbitMQ) and Airbnb ESLint rules.',
+    ],
+    stack: 'Node.js · Hapi.js · PostgreSQL · JWT · RabbitMQ (amqplib)',
+  },
+  {
+    name: 'learn-bookshelf-api',
+    repo: 'https://github.com/farkhanmaul/learn-bookshelf-api',
+    lang: 'Node.js · Hapi',
+    tagline: 'Bookshelf REST API backend with CRUD operations, query filtering, and ESLint.',
+    readmeLabel: 'README.md',
+    summary:
+      'Clean RESTful Bookshelf API built with Node.js and Hapi Framework for Dicoding Backend Fundamentals, supporting book lifecycle CRUD and query-based filtering.',
+    highlights: [
+      'Endpoints to create, filter-list, inspect by ID, update, and delete book entries.',
+      'Unique ID generation via nanoid with structured HTTP status validation and error responses.',
+      'Consistent code style enforced via ESLint.',
+    ],
+    stack: 'Node.js · Hapi.js · nanoid · ESLint',
+  },
+  {
+    name: 'uad-hanz-barbershop',
+    repo: 'https://github.com/farkhanmaul/uad-hanz-barbershop',
+    lang: 'Java · Android',
+    tagline: 'Barbershop Android mobile application built with Java and Google Services.',
+    readmeLabel: 'Repository Overview',
+    summary:
+      'University mobile programming final project implementing a native Android application for barbershop service browsing and booking workflows.',
+    highlights: [
+      'Native Android application written in Java targeting SDK 26–32 with Gradle build configuration.',
+      'Integrated Google Services / Firebase plugin for backend connectivity and user flow.',
+      'Structured multi-screen Android UI with dedicated activity flows and resource layouts.',
+    ],
+    stack: 'Java · Android SDK · Gradle · Google Services / Firebase',
+  },
+];
+---
+<BaseLayout
+  title="Projects — Farkhan Maulana | farkhanmaul.id"
+  description="Top 10 selected public GitHub repositories by M. Farkhan Maulana — click any project to expand its README summary and tech stack."
+  path="/projects/"
+  activeNav="projects"
+  schema={schema}
+>
+  <header class="page-head">
+    <h1>Projects</h1>
+    <p class="page-sub">
+      Top 10 selected public repositories from
+      <a class="inline-link" href="https://github.com/farkhanmaul" target="_blank" rel="noopener noreferrer">github.com/farkhanmaul</a>.
+      Click any row to expand its README summary.
+    </p>
+  </header>
+
+  <section aria-labelledby="repo-list-heading">
+    <div class="section-head">
+      <h2 id="repo-list-heading">Selected Repositories</h2>
+      <span class="section-count">{projects.length} repos</span>
+    </div>
+
+    <div class="proj-list">
+      {projects.map((p, idx) => (
+        <details class="proj-item" open={idx === 0}>
+          <summary class="proj-summary">
+            <span class="proj-main">
+              <span class="proj-title-row">
+                <span class="proj-name">{p.name}</span>
+                <span class="proj-lang">{p.lang}</span>
+              </span>
+              <span class="proj-tagline">{p.tagline}</span>
+            </span>
+            <span class="proj-chev" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6l4 4 4-4" />
+              </svg>
+            </span>
+          </summary>
+
+          <div class="proj-body">
+            <div class="proj-links">
+              <a class="chip" href={p.repo} target="_blank" rel="noopener noreferrer">
+                <span>GitHub Repo ↗</span>
+              </a>
+              {p.live && (
+                <a class="chip" href={p.live} target="_blank" rel="noopener noreferrer">
+                  <span>Live Demo ↗</span>
+                </a>
+              )}
+            </div>
+
+            <div class="readme-box">
+              <p class="readme-head">{p.readmeLabel}</p>
+              <p>{p.summary}</p>
+              <ul>
+                {p.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <p><code>{p.stack}</code></p>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const site = new URL('/', Astro.site).toString();
+const canonical = new URL('/now/', Astro.site).toString();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#page`,
+      url: canonical,
+      name: 'Now — Farkhan Maulana',
+      description: 'What M. Farkhan Maulana is actively building and focusing on right now.',
+      isPartOf: { '@id': `${site}#website` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site },
+        { '@type': 'ListItem', position: 2, name: 'Now', item: canonical },
+      ],
+    },
+  ],
+};
+---
+<BaseLayout
+  title="Now — Farkhan Maulana | Active Focus"
+  description="What M. Farkhan Maulana is currently building and focusing on — including the live SKD CASN practice platform at cpns.farkhanmaul.id."
+  path="/now/"
+  activeNav="now"
+  schema={schema}
+>
+  <header class="page-head">
+    <div class="live-badge">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>LIVE · UPDATED DEC 2026 · JAKARTA</span>
+    </div>
+    <h1>Now</h1>
+    <p class="page-sub">A live snapshot of what I am actively building, maintaining, and exploring right now.</p>
+  </header>
+
+  <section aria-labelledby="active-project-heading">
+    <div class="section-head">
+      <h2 id="active-project-heading">Active Build</h2>
+      <span class="section-count">in progress</span>
+    </div>
+
+    <article class="now-feature">
+      <div class="now-feature-head">
+        <h3><span class="live-dot" aria-hidden="true"></span><span>SKD CASN Practice Platform</span></h3>
+        <a class="now-cta" href="https://cpns.farkhanmaul.id/" target="_blank" rel="noopener noreferrer">
+          cpns.farkhanmaul.id ↗
+        </a>
+      </div>
+      <p class="now-desc">
+        Building and refining a fast, monochrome practice dashboard for 4,400 SKD CASN questions (TWK, TIU, TKP across
+        40 sets). Designed with Astro static output on Cloudflare Pages and synced 2-way with
+        <a class="inline-link" href="https://t.me/tofarkhanbot" target="_blank" rel="noopener noreferrer">@tofarkhanbot</a>
+        via Telegram Mini App, OTP / password auth, and a lightweight Cloudflare Tunnel API.
+      </p>
+      <div class="now-meta-row">
+        <span class="tech-pill">40 Packages · 4,400 Questions</span>
+        <span class="tech-pill">2-Way Telegram Sync</span>
+        <span class="tech-pill">Astro + Cloudflare Pages</span>
+        <span class="tech-pill">SQLite + CF Tunnel</span>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="focus-heading">
+    <div class="section-head">
+      <h2 id="focus-heading">Current Focus</h2>
+      <span class="section-count">day-to-day</span>
+    </div>
+
+    <ul class="card-grid">
+      <li class="card">
+        <div class="card-title">Fintech IT Operations</div>
+        <p class="card-sub">PT. Kreditku Teknologi Indonesia (Kredinesia)</p>
+        <p class="card-desc">
+          Running SLIK H+3 settlement cycles, lending portfolio reporting with MySQL 8 &amp; Metabase, and ISO
+          compliance documentation.
+        </p>
+      </li>
+      <li class="card">
+        <div class="card-title">Personal Web &amp; Upcoming Blog</div>
+        <p class="card-sub">farkhanmaul.id · blog.farkhanmaul.id (planned)</p>
+        <p class="card-desc">
+          Keeping this site fast and lean while preparing a dedicated blog subdomain for engineering notes, career
+          lessons, and personal reflections.
+        </p>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>

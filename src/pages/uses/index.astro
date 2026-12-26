@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const site = new URL('/', Astro.site).toString();
+const canonical = new URL('/uses/', Astro.site).toString();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#page`,
+      url: canonical,
+      name: 'Uses — Farkhan Maulana',
+      description: 'Tech stack, databases, cloud infrastructure, and daily engineering tools used by M. Farkhan Maulana.',
+      isPartOf: { '@id': `${site}#website` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site },
+        { '@type': 'ListItem', position: 2, name: 'Uses', item: canonical },
+      ],
+    },
+  ],
+};
+
+const groups = [
+  {
+    name: 'Backend & APIs',
+    icon: 'M4 5.5 1.5 8 4 10.5M12 5.5 14.5 8 12 10.5M9.5 3.5l-3 9',
+    items: ['Java', 'Spring Boot', 'Node.js', 'Express.js', 'Python', 'REST API', 'Swagger'],
+    note: 'Enterprise services, microservices, and lightweight automation APIs.',
+  },
+  {
+    name: 'Frontend & Web',
+    icon: 'M2.5 3.5h11v9h-11zM2.5 6.5h11',
+    items: ['Angular', 'TypeScript', 'JavaScript', 'Astro SSG', 'HTML5', 'CSS3'],
+    note: 'Zero-JS static web sites and enterprise internal web portals.',
+  },
+  {
+    name: 'Data & Analytics',
+    icon: 'M8 2.5c3.3 0 5.5.9 5.5 2s-2.2 2-5.5 2-5.5-.9-5.5-2 2.2-2 5.5-2Zm-5.5 2v7c0 1.1 2.2 2 5.5 2s5.5-.9 5.5-2v-7',
+    items: ['MySQL 8', 'PostgreSQL', 'SQL Server', 'Oracle DB', 'SQLite', 'Metabase', 'DBeaver'],
+    note: 'Operational reconciliation, SLIK reporting, and query optimization.',
+  },
+  {
+    name: 'Cloud & Infra',
+    icon: 'M4.5 12.5h7.2a2.8 2.8 0 0 0 .4-5.6A4 4 0 0 0 4.4 6a3 3 0 0 0 .1 6.5Z',
+    items: ['Cloudflare Pages', 'CF Tunnel', 'Docker', 'Linux VPS', 'GCP', 'GitHub Actions'],
+    note: 'Static edge delivery, secure zero-port tunnels, and automated CI.',
+  },
+  {
+    name: 'Workflow & AI',
+    icon: 'M8 2v2.2M8 11.8V14M2 8h2.2M11.8 8H14M4 4l1.5 1.5M10.5 10.5 12 12M12 4l-1.5 1.5M5.5 10.5 4 12',
+    items: ['Git / GitHub', 'Jira (Scrum)', 'VS Code', 'Linux CLI', 'AI Multi-Agent'],
+    note: 'Orchestrating AI agents, reproducible builds, and Agile delivery.',
+  },
+  {
+    name: 'Quality & Ops',
+    icon: 'M8 2 3 4.2v3.6c0 3 2.1 5.3 5 6.2 2.9-.9 5-3.2 5-6.2V4.2L8 2Z',
+    items: ['Lighthouse CI', 'WCAG 2.2 AA', 'CSP / HSTS', 'UptimeRobot', 'ISO Audit Ops'],
+    note: 'Performance budgets, security headers, uptime, and compliance checks.',
+  },
+];
+---
+<BaseLayout
+  title="Uses — Farkhan Maulana | Tech Stack & Tools"
+  description="Compact overview of the programming languages, databases, cloud platforms, and daily tools used by M. Farkhan Maulana."
+  path="/uses/"
+  activeNav="uses"
+  schema={schema}
+  compact={true}
+>
+  <header class="uses-head">
+    <h1>Uses</h1>
+    <p class="uses-sub">Core tech stack, data tools &amp; infrastructure behind my daily work.</p>
+  </header>
+
+  <section aria-label="Technology stack categories">
+    <div class="uses-grid">
+      {groups.map((g) => (
+        <article class="uses-card">
+          <h2 class="uses-cat">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d={g.icon} />
+            </svg>
+            <span>{g.name}</span>
+          </h2>
+          <ul class="tech-list">
+            {g.items.map((item) => (
+              <li class="tech-pill">{item}</li>
+            ))}
+          </ul>
+          <p class="uses-note">{g.note}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
