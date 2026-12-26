@@ -31,7 +31,8 @@
 - https://farkhanmaul.id — Personal site (Astro 7 static SSG, 0 KB external JS, 0 KB custom fonts, Cloudflare Pages, Lighthouse 100/100/100/100).
 - https://cpns.farkhanmaul.id — SKD CASN practice dashboard (40 sets, 4,400 TWK/TIU/TKP questions, 2-way sync with Telegram bot @tofarkhanbot via Cloudflare Tunnel & SQLite).
 - https://status.farkhanmaul.id — Public uptime monitoring redirect (UptimeRobot).
-- http://uratnadi.id — GymLog static training & body composition dashboard.
+- https://uratnadi.id — UratNadi public fitness knowledge base, interactive SVG muscle explorer, and CrossFit/Hyrox training programs (Astro 7, Cloudflare Pages).
+- https://log.uratnadi.id — UratNadi Log personal training analytics, 296 physical benchmarks, and Evolt body scan timeline (Astro 7, Cloudflare Pages).
 
 ## Verified Profiles
 - LinkedIn: https://www.linkedin.com/in/farkhanmaul/
