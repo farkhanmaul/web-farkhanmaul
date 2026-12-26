@@ -8,7 +8,6 @@ interface Props {
   activeNav: 'home' | 'projects' | 'uses' | 'now';
   ogType?: string;
   schema?: Record<string, unknown>;
-  compact?: boolean;
 }
 
 const {
@@ -18,7 +17,6 @@ const {
   activeNav,
   ogType = 'website',
   schema,
-  compact = false,
 } = Astro.props;
 
 const canonical = new URL(path, Astro.site).toString();
@@ -38,8 +36,6 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonical} />
 
     <meta property="og:type" content={ogType} />
@@ -76,7 +72,8 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
           <a href="/projects/" aria-current={activeNav === 'projects' ? 'page' : undefined}>Projects</a>
           <a href="/uses/" aria-current={activeNav === 'uses' ? 'page' : undefined}>Uses</a>
           <a href="/now/" aria-current={activeNav === 'now' ? 'page' : undefined}>
-            <span class="nav-now-dot" aria-hidden="true"></span>Now
+            <span class="nav-now-dot" aria-hidden="true"></span>
+            <span>Now</span>
           </a>
         </div>
         <button
@@ -98,11 +95,11 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
       </div>
     </nav>
 
-    <main id="content" class={compact ? 'compact-main' : undefined}>
+    <main id="content">
       <slot />
 
-      <footer class={compact ? 'compact-footer' : undefined}>
-        {!compact && <p class="footer-note">Appreciate your time. Feel free to reach out anytime, ❤️</p>}
+      <footer>
+        <p class="footer-note">Appreciate your time. Feel free to reach out anytime, ❤️</p>
         <div class="footer-links">
           <a href="mailto:hello@farkhanmaul.id">hello@farkhanmaul.id</a>
           <a href="https://www.instagram.com/farkhanmaul/" target="_blank" rel="noopener noreferrer">Instagram</a>

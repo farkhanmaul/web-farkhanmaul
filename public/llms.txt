@@ -28,7 +28,7 @@
 - Universitas Muhammadiyah Magelang — KMMI Cyber Security (2021, Grade 90.0/100).
 
 ## Live Ecosystem & Infrastructure
-- https://farkhanmaul.id — Personal site (Astro 7 static SSG, 0 KB external JS, self-hosted WOFF2, Cloudflare Pages, Lighthouse 100/100/100/100).
+- https://farkhanmaul.id — Personal site (Astro 7 static SSG, 0 KB external JS, 0 KB custom fonts, Cloudflare Pages, Lighthouse 100/100/100/100).
 - https://cpns.farkhanmaul.id — SKD CASN practice dashboard (40 sets, 4,400 TWK/TIU/TKP questions, 2-way sync with Telegram bot @tofarkhanbot via Cloudflare Tunnel & SQLite).
 - https://status.farkhanmaul.id — Public uptime monitoring redirect (UptimeRobot).
 - http://uratnadi.id — GymLog static training & body composition dashboard.

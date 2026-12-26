@@ -12,7 +12,7 @@ const schema = {
       '@id': `${canonical}#page`,
       url: canonical,
       name: 'Now — Farkhan Maulana',
-      description: 'What M. Farkhan Maulana is actively building and focusing on right now.',
+      description: 'What M. Farkhan Maulana is actively building right now — SKD CASN practice platform at cpns.farkhanmaul.id.',
       isPartOf: { '@id': `${site}#website` },
     },
     {
@@ -27,7 +27,7 @@ const schema = {
 ---
 <BaseLayout
   title="Now — Farkhan Maulana | Active Focus"
-  description="What M. Farkhan Maulana is currently building and focusing on — including the live SKD CASN practice platform at cpns.farkhanmaul.id."
+  description="What M. Farkhan Maulana is currently building — live SKD CASN practice platform at cpns.farkhanmaul.id."
   path="/now/"
   activeNav="now"
   schema={schema}
@@ -38,7 +38,7 @@ const schema = {
       <span>LIVE · UPDATED DEC 2026 · JAKARTA</span>
     </div>
     <h1>Now</h1>
-    <p class="page-sub">A live snapshot of what I am actively building, maintaining, and exploring right now.</p>
+    <p class="page-sub">A live snapshot of what I am actively building and maintaining right now.</p>
   </header>
 
   <section aria-labelledby="active-project-heading">
@@ -67,31 +67,5 @@ const schema = {
         <span class="tech-pill">SQLite + CF Tunnel</span>
       </div>
     </article>
-  </section>
-
-  <section aria-labelledby="focus-heading">
-    <div class="section-head">
-      <h2 id="focus-heading">Current Focus</h2>
-      <span class="section-count">day-to-day</span>
-    </div>
-
-    <ul class="card-grid">
-      <li class="card">
-        <div class="card-title">Fintech IT Operations</div>
-        <p class="card-sub">PT. Kreditku Teknologi Indonesia (Kredinesia)</p>
-        <p class="card-desc">
-          Running SLIK H+3 settlement cycles, lending portfolio reporting with MySQL 8 &amp; Metabase, and ISO
-          compliance documentation.
-        </p>
-      </li>
-      <li class="card">
-        <div class="card-title">Personal Web &amp; Upcoming Blog</div>
-        <p class="card-sub">farkhanmaul.id · blog.farkhanmaul.id (planned)</p>
-        <p class="card-desc">
-          Keeping this site fast and lean while preparing a dedicated blog subdomain for engineering notes, career
-          lessons, and personal reflections.
-        </p>
-      </li>
-    </ul>
   </section>
 </BaseLayout>
