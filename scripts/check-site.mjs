@@ -68,6 +68,7 @@ const descriptions = new Map();
 
 for (const file of htmlFiles) {
   const rel = path.relative(distDir, file);
+  if (/^yandex_[0-9a-f]+\.html$/i.test(rel)) continue;
   const html = fs.readFileSync(file, 'utf8');
   const is404 = rel === '404.html';
 
