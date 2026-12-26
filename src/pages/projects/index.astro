@@ -58,15 +58,15 @@ const projects: Project[] = [
     name: 'web-uratnadi',
     repo: 'https://github.com/farkhanmaul/web-uratnadi',
     lang: 'Astro · TypeScript',
-    tagline: 'Public fitness knowledge base, interactive SVG muscle explorer, English exercise library, and CrossFit/Hyrox programs.',
+    tagline: 'Free holistic health toolkit (Tubuh, Makanan, Pikiran, Kebiasaan): 6 interactive calculators, SVG muscle explorer, and 25 exercises.',
     live: 'https://uratnadi.id',
     readmeLabel: 'README.md',
     summary:
-      'Static Astro 7 fitness knowledge hub with zero custom web fonts, zero third-party CDNs, interactive SVG muscle explorer, structured training programs, movement patterns, principles, and nutrition guide.',
+      'Static Astro 7 holistic health toolkit with zero custom web fonts, zero ads, and zero login: interactive Front/Back SVG muscle explorer, 6 client-side calculators (TDEE/protein, 1RM, running pace & Zone 2, WHtR/FFMI, breathing pacer, sleep/caffeine), and a 4-pillar evidence-based guide.',
     highlights: [
-      'Sub-10 KB homepage transfer with 0 KB fonts, W3C HTML5 validation, and strict Cloudflare edge CSP/HSTS headers.',
-      'Interactive Front/Back SVG muscle explorer linking directly into the 25-exercise English library and form cues.',
-      'Includes CrossFit, Hyrox, Navy SEAL, StrongLifts 5x5, Couch to 5K, and 4-Day Upper/Lower Hybrid programs.',
+      'Sub-16 KB homepage transfer with 0 KB fonts, W3C HTML5 validation, CycloneDX SBOM, and strict Cloudflare CSP/HSTS preload.',
+      'Interactive SVG muscle explorer linked to 25 English-named exercises with 76 form cues and common-mistake safety guides.',
+      '99.69% line / 85.26% branch test coverage plus transparent scientific references and UU PDP privacy notice at /about/.',
     ],
     stack: 'Astro 7 · TypeScript · Cloudflare Pages · GitHub Actions · Lighthouse CI',
   },
@@ -74,15 +74,15 @@ const projects: Project[] = [
     name: 'uratnadi-log',
     repo: 'https://github.com/farkhanmaul/uratnadi-log',
     lang: 'Astro · TypeScript',
-    tagline: 'Personal training analytics, exercise progression charts, 296 physical goals, and Evolt body scans.',
+    tagline: 'Personal training quick-lookup, exercise trend charts, 219 curated goals, and Evolt 360 body scans.',
     live: 'https://log.uratnadi.id',
     readmeLabel: 'README.md',
     summary:
-      'Astro 7 personal training archive powered by a normalized v1 JSON workout contract as the single source of truth, paired with benchmark goal qualification, forecasting, and regression tests.',
+      'Astro 7 personal training archive powered by a normalized v1 JSON workout contract (84+ sessions, 1,610+ sets), calm gym-floor Latest/PR quick-lookup, expandable Progress Grid/Goals/History sections, and Evolt 360 body scan timelines.',
     highlights: [
-      'Validates and normalizes workout payloads in src/lib/workout-core.js (sets, kg, reps, duration, meters).',
-      'Separates warm-up sets from trends while keeping full history, exact exercise-name goal matching, and Evolt scan timelines.',
-      'Includes 24 automated Node unit tests (node --test scripts/*.test.mjs), budget checks, and W3C HTML5 validation.',
+      'Validates and normalizes Hevy CSV exports and workout payloads in src/lib/workout-core.js (sets, kg, reps, duration, meters).',
+      'Separates warm-up sets from trends, handles assisted pull-up/dip load direction, and links Evolt scans to exact goals.',
+      '25 automated Node unit tests (94.55% line / 88.19% branch coverage), budget checks, and W3C HTML5 validation.',
     ],
     stack: 'Astro 7 · TypeScript · Normalized JSON Contract · Cloudflare Pages · Node Test Runner',
   },
@@ -147,22 +147,6 @@ const projects: Project[] = [
     stack: 'Next.js 16 · React 19 · Vite 8 · Vinext · Cloudflare Wrangler',
   },
   {
-    name: 'vibe-movie-db',
-    repo: 'https://github.com/farkhanmaul/vibe-movie-db',
-    lang: 'React · TMDB',
-    tagline: 'Responsive movie & TV database portal powered by The Movie Database (TMDB) API.',
-    live: 'https://farkhanmaul.github.io/vibe-movie-db/',
-    readmeLabel: 'README.md',
-    summary:
-      'Modern React web app for discovering trending movies, TV shows, seasons, and cast/crew profiles with cinematic hero sections, debounced multi-search, and dark/light mode.',
-    highlights: [
-      'Real-time debounced multi-search (500 ms) across movies, TV series, and cast/crew.',
-      'Detailed title pages covering trailers, genres, production companies, seasons, and cast pages.',
-      'Component code splitting, lazy-loaded images, and HashRouter setup optimized for GitHub Pages.',
-    ],
-    stack: 'React · JavaScript · TMDB REST API · GitHub Pages',
-  },
-  {
     name: 'learn-notes-v2',
     repo: 'https://github.com/farkhanmaul/learn-notes-v2',
     lang: 'Node.js · PostgreSQL',
@@ -192,26 +176,11 @@ const projects: Project[] = [
     ],
     stack: 'Node.js · Hapi.js · nanoid · ESLint',
   },
-  {
-    name: 'uad-hanz-barbershop',
-    repo: 'https://github.com/farkhanmaul/uad-hanz-barbershop',
-    lang: 'Java · Android',
-    tagline: 'Barbershop Android mobile application built with Java and Google Services.',
-    readmeLabel: 'Repository Overview',
-    summary:
-      'University mobile programming final project implementing a native Android application for barbershop service browsing and booking workflows.',
-    highlights: [
-      'Native Android application written in Java targeting SDK 26–32 with Gradle build configuration.',
-      'Integrated Google Services / Firebase plugin for backend connectivity and user flow.',
-      'Structured multi-screen Android UI with dedicated activity flows and resource layouts.',
-    ],
-    stack: 'Java · Android SDK · Gradle · Google Services / Firebase',
-  },
 ];
 ---
 <BaseLayout
   title="Projects — Farkhan Maulana | farkhanmaul.id"
-  description="Top 10 selected public GitHub repositories by M. Farkhan Maulana — click any project to expand its README summary and tech stack."
+  description="Selected public GitHub repositories by M. Farkhan Maulana — click any project to expand its README summary and tech stack."
   path="/projects/"
   activeNav="projects"
   schema={schema}
@@ -219,7 +188,7 @@ const projects: Project[] = [
   <header class="page-head">
     <h1>Projects</h1>
     <p class="page-sub">
-      Top 10 selected public repositories from
+      Selected public repositories from
       <a class="inline-link" href="https://github.com/farkhanmaul" target="_blank" rel="noopener noreferrer">github.com/farkhanmaul</a>.
       Click any row to expand its README summary.
     </p>

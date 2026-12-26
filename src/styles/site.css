@@ -388,6 +388,37 @@ header.page-head {
   gap: 8px;
 }
 
+.contact-policy {
+  margin: 12px 0 0;
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.collab-cta {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.collab-cta-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
 .chip {
   display: inline-flex;
   align-items: center;

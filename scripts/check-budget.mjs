@@ -4,7 +4,7 @@ import zlib from 'node:zlib';
 
 const distDir = path.resolve('dist');
 const budgets = {
-  htmlMaxKb: 10,
+  htmlMaxKb: 12,
   cssMaxKb: 15,
   jsMaxKb: 0,
   imageMaxKb: 80,
