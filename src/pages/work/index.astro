@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const canonical = new URL('/work/', Astro.site).toString();
+
+const workSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Work With Farkhan — Hiring, AI Consulting & Web Engineering',
+  url: canonical,
+  description:
+    'Hire Farkhan Maulana for software/AI engineering roles, practical AI workflow consulting for businesses, fast web builds, or technical partnership.',
+};
+
+const servicesEn = [
+  {
+    audience: 'Recruiters & Engineering Teams',
+    tag: 'Full-Time / Contract · Jakarta & Remote',
+    title: 'Software, Full-Stack & AI-Workflow Engineering',
+    desc: 'Ready to contribute across backend APIs (Java/Spring Boot, Python, Node/TS), fast web frontends, SQL data reconciliation, and AI-assisted delivery — backed by banking, enterprise, and fintech production experience.',
+  },
+  {
+    audience: 'Business Owners & Executives',
+    tag: 'Practical AI Consulting · Plain Language',
+    title: 'No-Jargon AI Implementation & Workflow Automation',
+    desc: 'Want your business or team to adopt AI without drowning in technical hype? I help automate routine reporting, build operational WhatsApp/Telegram bots, and streamline Excel/SQL data pipelines affordably.',
+  },
+  {
+    audience: 'SMBs, Corporates & Brands',
+    tag: 'Web & Internal Tools · Low Hosting Cost',
+    title: 'High-Speed Websites & Operational Dashboards',
+    desc: 'Company profiles, customer-facing tools, or internal dashboards engineered for 99–100 Lighthouse performance, strict security headers, and minimal monthly infrastructure spend.',
+  },
+  {
+    audience: 'Founders & Peers',
+    tag: 'Tech Partner · MVP & Audit',
+    title: 'Technical Partnership, Rapid MVP & Web Audits',
+    desc: 'Looking for an execution partner, a security/performance/SEO audit of an existing website, or a candid tech–business sounding board? Reach out for a structured, no-fluff conversation.',
+  },
+];
+
+const servicesId = [
+  {
+    audience: 'Rekruter & Tim Engineering',
+    tag: 'Full-Time / Kontrak · Jakarta & Remote',
+    title: 'Software, Full-Stack & AI-Workflow Engineer',
+    desc: 'Siap berkontribusi di backend API (Java/Spring Boot, Python, Node/TS), frontend web berkecepatan tinggi, rekonsiliasi data SQL, dan alur kerja berbasis AI — berbekal pengalaman produksi di perbankan, enterprise, dan fintech.',
+  },
+  {
+    audience: 'Pemilik Bisnis & Eksekutif',
+    tag: 'Konsultasi AI Praktis · Bahasa Sederhana',
+    title: 'Implementasi AI & Otomasi Kerja Tanpa Ribet',
+    desc: 'Ingin mulai pakai AI untuk usaha atau kantor tanpa pusing istilah teknis? Saya bantu otomatisasi laporan rutin, bot WhatsApp/Telegram operasional, hingga merapikan alur data Excel/SQL dengan biaya ringan.',
+  },
+  {
+    audience: 'UMKM, Korporat & Personal Brand',
+    tag: 'Website & Sistem Internal · Biaya Efisien',
+    title: 'Website Cepat & Dashboard Operasional',
+    desc: 'Pembuatan website profil usaha, alat bantu pelanggan, atau dashboard data internal yang kencang (skor Lighthouse 99–100), aman terstandar, dan hemat biaya server bulanan.',
+  },
+  {
+    audience: 'Founder & Rekan Profesional',
+    tag: 'Partner Teknis · MVP & Audit',
+    title: 'Partner Teknis, MVP Cepat & Audit Web',
+    desc: 'Mencari partner eksekusi produk, audit keamanan/performa/SEO website yang sudah berjalan, atau teman diskusi teknologi–bisnis? Langsung hubungi untuk ngobrol santai dan terukur.',
+  },
+];
+---
+
+<BaseLayout
+  title="Work With Me — Hiring, AI Consulting & Web Projects | Farkhan"
+  description="Hire M. Farkhan Maulana for Software/AI Engineering roles, practical AI workflow consulting for businesses, high-speed web development, or technical partnership."
+  path="/work/"
+  activeNav="work"
+  schema={workSchema}
+>
+  <header class="hero">
+    <div class="hero-top">
+      <h1>Work With Me</h1>
+      <p class="role-line">Hiring · Practical AI Consulting · Web Systems · Technical Partnership</p>
+    </div>
+    <p class="intro-lead">
+      Clear, practical engineering and AI workflow support — switch between English and Bahasa Indonesia below.
+    </p>
+  </header>
+
+  <section aria-label="Services and collaboration options">
+    <div class="lang-switch">
+      <input type="radio" id="lang-en" name="work-lang" class="lang-radio" checked />
+      <input type="radio" id="lang-id" name="work-lang" class="lang-radio" />
+
+      <div class="lang-bar" role="group" aria-label="Choose language">
+        <label for="lang-en" class="lang-tab">English</label>
+        <label for="lang-id" class="lang-tab">Bahasa Indonesia</label>
+      </div>
+
+      <div class="lang-panel-en">
+        <div class="section-head">
+          <h2>How I Can Help</h2>
+          <span class="section-count">4 focus areas</span>
+        </div>
+        <ul class="card-grid">
+          {servicesEn.map((item) => (
+            <li class="card">
+              <span class="mono-meta">{item.audience}</span>
+              <h3 class="card-title">{item.title}</h3>
+              <p class="card-desc">{item.desc}</p>
+              <div class="card-foot">
+                <span class="mono-meta">{item.tag}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div class="section-head mt-section">
+          <h2>How Engagement Works</h2>
+          <span class="section-count">Simple &amp; transparent</span>
+        </div>
+        <ol class="work-steps">
+          <li class="card">
+            <span class="mono-meta">Step 01</span>
+            <h3 class="card-title">15-Min Intro Chat</h3>
+            <p class="card-desc">Share the role, operational bottleneck, or project goal over WhatsApp, email, or call.</p>
+          </li>
+          <li class="card">
+            <span class="mono-meta">Step 02</span>
+            <h3 class="card-title">Clear Scope &amp; Plan</h3>
+            <p class="card-desc">You get a plain-language proposal with measurable deliverables, timeline, and lean cost.</p>
+          </li>
+          <li class="card">
+            <span class="mono-meta">Step 03</span>
+            <h3 class="card-title">Fast, Audited Delivery</h3>
+            <p class="card-desc">Shipped cleanly with documentation, security checks, and easy handover for your team.</p>
+          </li>
+        </ol>
+
+        <div class="work-banner">
+          <div class="work-banner-top">
+            <span class="work-badge">Direct Contact</span>
+            <span class="mono-meta">Jakarta (WIB / UTC+7) · Remote Worldwide</span>
+          </div>
+          <p class="work-banner-title">Have a role, web project, or AI workflow idea in mind?</p>
+          <p class="work-banner-desc">Reach out directly — I usually reply within one business day.</p>
+          <div class="work-banner-actions">
+            <a class="work-primary-btn" href="https://wa.me/farkhanmaul" target="_blank" rel="noopener noreferrer">Chat on WhatsApp ↗</a>
+            <a class="inline-link" href="mailto:hello@farkhanmaul.id?subject=Inquiry%20-%20farkhanmaul.id">hello@farkhanmaul.id</a>
+            <a class="inline-link" href="https://www.linkedin.com/in/farkhanmaul/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="lang-panel-id">
+        <div class="section-head">
+          <h2>Layanan &amp; Kolaborasi</h2>
+          <span class="section-count">4 fokus utama</span>
+        </div>
+        <ul class="card-grid">
+          {servicesId.map((item) => (
+            <li class="card">
+              <span class="mono-meta">{item.audience}</span>
+              <h3 class="card-title">{item.title}</h3>
+              <p class="card-desc">{item.desc}</p>
+              <div class="card-foot">
+                <span class="mono-meta">{item.tag}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div class="section-head mt-section">
+          <h2>Alur Kerja Sama</h2>
+          <span class="section-count">Ringkas &amp; terukur</span>
+        </div>
+        <ol class="work-steps">
+          <li class="card">
+            <span class="mono-meta">Tahap 01</span>
+            <h3 class="card-title">Obrolan Singkat 15 Menit</h3>
+            <p class="card-desc">Ceritakan kebutuhan rekrutmen, kendala operasional, atau ide proyek via WhatsApp/email.</p>
+          </li>
+          <li class="card">
+            <span class="mono-meta">Tahap 02</span>
+            <h3 class="card-title">Ruang Lingkup Jelas</h3>
+            <p class="card-desc">Rencana kerja dengan bahasa sederhana, target hasil jelas, estimasi waktu, dan biaya efisien.</p>
+          </li>
+          <li class="card">
+            <span class="mono-meta">Tahap 03</span>
+            <h3 class="card-title">Eksekusi Cepat &amp; Rapi</h3>
+            <p class="card-desc">Dikerjakan terstandar, dicek keamanan &amp; performanya, lengkap dengan panduan pakai untuk tim Anda.</p>
+          </li>
+        </ol>
+
+        <div class="work-banner">
+          <div class="work-banner-top">
+            <span class="work-badge">Kontak Langsung</span>
+            <span class="mono-meta">Jakarta (WIB) · Onsite &amp; Remote</span>
+          </div>
+          <p class="work-banner-title">Punya kebutuhan hiring, proyek web, atau ingin diskusi penerapan AI untuk bisnis?</p>
+          <p class="work-banner-desc">Langsung hubungi lewat kanal pilihan Anda — biasanya dibalas dalam 1 hari kerja.</p>
+          <div class="work-banner-actions">
+            <a class="work-primary-btn" href="https://wa.me/farkhanmaul" target="_blank" rel="noopener noreferrer">Chat WhatsApp ↗</a>
+            <a class="inline-link" href="mailto:hello@farkhanmaul.id?subject=Diskusi%20Kolaborasi%20%2F%20Hiring%20%2F%20Konsultasi%20AI%20-%20farkhanmaul.id">hello@farkhanmaul.id</a>
+            <a class="inline-link" href="https://www.linkedin.com/in/farkhanmaul/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
