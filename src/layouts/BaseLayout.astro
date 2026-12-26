@@ -5,7 +5,7 @@ interface Props {
   title: string;
   description: string;
   path: string;
-  activeNav: 'home' | 'projects' | 'uses' | 'now';
+  activeNav: 'home' | 'work' | 'projects' | 'uses' | 'now';
   ogType?: string;
   schema?: Record<string, unknown>;
 }
@@ -69,6 +69,7 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
         </a>
         <div class="nav-links">
           <a href="/" aria-current={activeNav === 'home' ? 'page' : undefined}>Home</a>
+          <a href="/work/" aria-current={activeNav === 'work' ? 'page' : undefined}>Work</a>
           <a href="/projects/" aria-current={activeNav === 'projects' ? 'page' : undefined}>Projects</a>
           <a href="/uses/" aria-current={activeNav === 'uses' ? 'page' : undefined}>Uses</a>
           <a href="/now/" aria-current={activeNav === 'now' ? 'page' : undefined}>

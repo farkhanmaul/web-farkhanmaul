@@ -329,46 +329,19 @@ const ecosystem = [
     host: 'uratnadi.id',
     url: 'https://uratnadi.id/',
     tag: 'Health Toolkit',
-    desc: 'Free holistic health toolkit (Tubuh, Makanan, Pikiran, Kebiasaan): 6 interactive calculators, SVG muscle explorer, 25 English exercises & 4-pillar guide.',
+    desc: 'Free holistic health toolkit (Body, Nutrition, Mind, Habits): 6 interactive calculators, SVG muscle explorer, 25 exercises & 4-pillar guide.',
   },
   {
-    host: 'log.uratnadi.id',
-    url: 'https://log.uratnadi.id/',
-    tag: 'Training Log',
-    desc: 'Personal training quick-lookup, 84+ workouts, exercise trend charts, 219 curated goals, and Evolt 360 body scan timeline.',
+    host: 'movie.farkhanmaul.id',
+    url: 'https://movie.farkhanmaul.id/',
+    tag: 'Astro 7 + Edge Proxy',
+    desc: 'High-performance Movie & TV explorer built with Astro 7, Cloudflare Pages Edge TMDB proxy, and dynamic HTMLRewriter SEO.',
   },
   {
     host: '@tofarkhanbot',
     url: 'https://t.me/tofarkhanbot',
     tag: 'Telegram Bot',
     desc: 'Multi-user SKD quiz bot with timed CAT sprints, AI Tutor caching, and Telegram Mini App auth.',
-  },
-];
-
-const collaborations = [
-  {
-    audience: 'Recruiters & Engineering Teams',
-    tag: 'Full-Time / Contract · Jakarta & Remote',
-    title: 'Software, Full-Stack & AI-Workflow Engineering',
-    desc: 'Ready to contribute across backend APIs (Java/Spring Boot, Python, Node/TS), reliable web frontends, data reconciliation, and AI-assisted delivery — backed by banking, enterprise, and fintech production experience.',
-  },
-  {
-    audience: 'Pemilik Bisnis & Eksekutif',
-    tag: 'Konsultasi AI Praktis · Bahasa Sederhana',
-    title: 'Implementasi AI & Otomasi Kerja Tanpa Ribet',
-    desc: 'Ingin mulai pakai AI untuk usaha atau kantor tanpa pusing istilah teknis? Saya bantu otomatisasi laporan rutin, bot WhatsApp/Telegram operasional, hingga merapikan alur data Excel/SQL dengan biaya ringan.',
-  },
-  {
-    audience: 'UMKM, Korporat & Personal Brand',
-    tag: 'Web & Sistem Internal · Biaya Efisien',
-    title: 'Website Cepat & Dashboard Operasional',
-    desc: 'Pembuatan website profil usaha, alat bantu pelanggan, atau dashboard data internal yang kencang (skor Lighthouse 99–100), aman terstandar, dan hemat biaya server bulanan.',
-  },
-  {
-    audience: 'Founders & Rekan Profesional',
-    tag: 'Tech Partner · Diskusi & Audit',
-    title: 'Partner Teknis, MVP Cepat & Audit Web',
-    desc: 'Mencari partner eksekusi produk, audit keamanan/performa/SEO website, atau teman diskusi teknologi–bisnis? Langsung hubungi untuk ngobrol santai dan terukur.',
   },
 ];
 
@@ -419,7 +392,7 @@ const socialLinks = [
 ---
 <BaseLayout
   title="Farkhan — M. Farkhan Maulana | Software Engineer & AI Builder"
-  description="Farkhan (M. Farkhan Maulana) — Software Engineer & AI Workflow Builder di Jakarta. Terbuka untuk hiring, konsultasi AI praktis untuk bisnis & kolaborasi."
+  description="Farkhan (M. Farkhan Maulana) — Software Engineer & AI Workflow Builder in Jakarta. Open to engineering roles, practical AI consulting, and technical collaborations."
   path="/"
   activeNav="home"
   ogType="profile"
@@ -439,10 +412,6 @@ const socialLinks = [
       practical AI workflows — bridging enterprise reliability with measurable business outcomes.
     </p>
 
-    <p class="openness">
-      Open for Software/AI Engineering roles, konsultasi &amp; implementasi AI praktis untuk bisnis, dan kolaborasi proyek · Jakarta / Remote
-    </p>
-
     <nav class="social-grid" aria-label="Contact and profile links">
       {socialLinks.map((link) => (
         <a
@@ -459,39 +428,22 @@ const socialLinks = [
       ))}
     </nav>
 
-    <p class="contact-policy">
-      Direct inquiries for hiring, AI/web consulting, or collaboration welcome · No unsolicited B2B SaaS or monitoring tool sales pitches.
-    </p>
-  </header>
-
-  <section id="collaborate" aria-labelledby="collaborate-heading">
-    <div class="section-head">
-      <h2 id="collaborate-heading">How I Can Help · Layanan &amp; Kolaborasi</h2>
-      <span class="section-count">Hiring · Konsultasi AI · Partner</span>
-    </div>
-    <ul class="card-grid">
-      {collaborations.map((item) => (
-        <li class="card">
-          <span class="mono-meta">{item.audience}</span>
-          <h3 class="card-title">{item.title}</h3>
-          <p class="card-desc">{item.desc}</p>
-          <div class="card-foot">
-            <span class="mono-meta">{item.tag}</span>
-          </div>
-        </li>
-      ))}
-    </ul>
-    <div class="collab-cta">
-      <span>Punya kebutuhan hiring, proyek web, atau ingin diskusi penerapan AI untuk bisnis?</span>
-      <div class="collab-cta-links">
-        <a class="inline-link" href="https://wa.me/farkhanmaul" target="_blank" rel="noopener noreferrer">Chat WhatsApp ↗</a>
-        <span aria-hidden="true">·</span>
-        <a class="inline-link" href="mailto:hello@farkhanmaul.id?subject=Diskusi%20Kolaborasi%20%2F%20Hiring%20%2F%20Konsultasi%20AI%20-%20farkhanmaul.id">Kirim Email</a>
-        <span aria-hidden="true">·</span>
-        <a class="inline-link" href="https://www.linkedin.com/in/farkhanmaul/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    <aside class="work-banner" aria-label="Availability and collaboration">
+      <div class="work-banner-top">
+        <span class="work-badge">Available · Jakarta &amp; Remote</span>
+        <span class="mono-meta">Hiring · AI Consulting · Tech Partner</span>
       </div>
-    </div>
-  </section>
+      <p class="work-banner-title">Open for Engineering Roles, Practical AI Workflows &amp; Web Projects</p>
+      <p class="work-banner-desc">
+        Looking for a full-stack/AI engineer, practical business automation, a fast web system, or a technical partner?
+      </p>
+      <div class="work-banner-actions">
+        <a class="work-primary-btn" href="/work/">Work With Me (EN / ID) →</a>
+        <a class="inline-link" href="https://wa.me/farkhanmaul" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        <a class="inline-link" href="mailto:hello@farkhanmaul.id?subject=Inquiry%20-%20farkhanmaul.id">Email</a>
+      </div>
+    </aside>
+  </header>
 
   <section id="experience" aria-labelledby="experience-heading">
     <div class="section-head">
@@ -572,24 +524,35 @@ const socialLinks = [
   </section>
 
   <section id="courses" aria-labelledby="courses-heading">
-    <div class="section-head">
-      <h2 id="courses-heading">Courses &amp; Training</h2>
-      <span class="section-count">{courses.length} programs</span>
-    </div>
-    <ul class="card-grid">
-      {courses.map((course) => (
-        <li class="card">
-          <div class="card-title">
-            <a class="ext-link" href={course.url} target="_blank" rel="noopener noreferrer">{course.name}</a>
-          </div>
-          <p class="card-sub">{course.issuer}</p>
-          <div class="card-foot">
-            <span class="mono-meta">{course.date}</span>
-            <span class="cred-id">ID: {course.credentialId}</span>
-          </div>
-        </li>
-      ))}
-    </ul>
+    <h2 id="courses-heading" class="sr-only">Courses &amp; Certifications</h2>
+    <details class="fold-section">
+      <summary class="fold-summary">
+        <span class="fold-summary-left">
+          <span class="fold-heading">Courses &amp; Certifications</span>
+          <span class="section-count">{courses.length} programs · AI, Cloud, PM, IT Support</span>
+        </span>
+        <span class="fold-summary-right">
+          <span>Show</span>
+          <span class="fold-chev" aria-hidden="true">▾</span>
+        </span>
+      </summary>
+      <div class="fold-body">
+        <ul class="card-grid">
+          {courses.map((course) => (
+            <li class="card">
+              <div class="card-title">
+                <a class="ext-link" href={course.url} target="_blank" rel="noopener noreferrer">{course.name}</a>
+              </div>
+              <p class="card-sub">{course.issuer}</p>
+              <div class="card-foot">
+                <span class="mono-meta">{course.date}</span>
+                <span class="cred-id">ID: {course.credentialId}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
   </section>
 
   <section id="education" aria-labelledby="education-heading">
@@ -621,21 +584,32 @@ const socialLinks = [
   </section>
 
   <section id="leadership" aria-labelledby="leadership-heading">
-    <div class="section-head">
-      <h2 id="leadership-heading">Volunteering &amp; Mentorship</h2>
-      <span class="section-count">{leadership.length} roles</span>
-    </div>
-    <ul class="card-grid">
-      {leadership.map((item) => (
-        <li class="card">
-          <div class="card-title">{item.role}</div>
-          <p class="card-sub">
-            <a class="ext-link" href={item.url} target="_blank" rel="noopener noreferrer">{item.org}</a> ·{' '}
-            <span class="mono-meta">{item.period}</span>
-          </p>
-          <p class="card-desc">{item.desc}</p>
-        </li>
-      ))}
-    </ul>
+    <h2 id="leadership-heading" class="sr-only">Volunteering &amp; Mentorship</h2>
+    <details class="fold-section">
+      <summary class="fold-summary">
+        <span class="fold-summary-left">
+          <span class="fold-heading">Volunteering &amp; Mentorship</span>
+          <span class="section-count">{leadership.length} roles · Google Cloud, Lab Assistant, BEM</span>
+        </span>
+        <span class="fold-summary-right">
+          <span>Show</span>
+          <span class="fold-chev" aria-hidden="true">▾</span>
+        </span>
+      </summary>
+      <div class="fold-body">
+        <ul class="card-grid">
+          {leadership.map((item) => (
+            <li class="card">
+              <div class="card-title">{item.role}</div>
+              <p class="card-sub">
+                <a class="ext-link" href={item.url} target="_blank" rel="noopener noreferrer">{item.org}</a> ·{' '}
+                <span class="mono-meta">{item.period}</span>
+              </p>
+              <p class="card-desc">{item.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
   </section>
 </BaseLayout>
