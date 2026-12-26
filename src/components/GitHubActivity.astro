@@ -1,0 +1,83 @@
+---
+import contribRaw from '../data/github-contrib.json';
+
+interface ContribDay {
+  date: string;
+  contributionCount: number;
+  contributionLevel: 'NONE' | 'FIRST_QUARTILE' | 'SECOND_QUARTILE' | 'THIRD_QUARTILE' | 'FOURTH_QUARTILE';
+}
+
+interface ContribWeek {
+  contributionDays: ContribDay[];
+}
+
+const cal = contribRaw.data.user.contributionsCollection.contributionCalendar as {
+  totalContributions: number;
+  weeks: ContribWeek[];
+};
+
+const weeks = cal.weeks.slice(-52);
+const activeDays = weeks.reduce(
+  (sum, w) => sum + w.contributionDays.filter((d) => d.contributionCount > 0).length,
+  0,
+);
+
+const levelClass: Record<ContribDay['contributionLevel'], string> = {
+  NONE: 'gh-l0',
+  FIRST_QUARTILE: 'gh-l1',
+  SECOND_QUARTILE: 'gh-l2',
+  THIRD_QUARTILE: 'gh-l3',
+  FOURTH_QUARTILE: 'gh-l4',
+};
+
+const cell = 10;
+const gap = 3;
+const step = cell + gap;
+const svgW = weeks.length * step - gap;
+const svgH = 7 * step - gap;
+---
+<div class="gh-card">
+  <div class="gh-head">
+    <span class="gh-stat">
+      <strong>{cal.totalContributions}</strong> contributions in the last year · <strong>{activeDays}</strong> active days
+    </span>
+    <a class="inline-link gh-link" href="https://github.com/farkhanmaul" target="_blank" rel="noopener noreferrer">
+      @farkhanmaul ↗
+    </a>
+  </div>
+  <div class="gh-scroll">
+    <svg
+      class="gh-svg"
+      viewBox={`0 0 ${svgW} ${svgH}`}
+      width={svgW}
+      height={svgH}
+      role="img"
+      aria-label={`GitHub contribution heatmap for farkhanmaul: ${cal.totalContributions} contributions across ${activeDays} active days in the past year`}
+    >
+      {weeks.map((week, wi) =>
+        week.contributionDays.map((day, di) => (
+          <rect
+            x={wi * step}
+            y={di * step}
+            width={cell}
+            height={cell}
+            rx="2"
+            class={levelClass[day.contributionLevel]}
+          />
+        )),
+      )}
+    </svg>
+  </div>
+  <div class="gh-foot">
+    <span class="mono-meta">Static build-time snapshot · 0 KB client JS</span>
+    <span class="gh-legend" aria-hidden="true">
+      <span>Less</span>
+      <span class="gh-swatch gh-l0"></span>
+      <span class="gh-swatch gh-l1"></span>
+      <span class="gh-swatch gh-l2"></span>
+      <span class="gh-swatch gh-l3"></span>
+      <span class="gh-swatch gh-l4"></span>
+      <span>More</span>
+    </span>
+  </div>
+</div>

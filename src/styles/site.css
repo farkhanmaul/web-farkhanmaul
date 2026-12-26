@@ -1,3 +1,27 @@
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/instrument-serif-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/plus-jakarta-sans-600.woff2') format('woff2');
+}
+
 :root {
   --bg: #ffffff;
   --surface: #fafafa;
@@ -15,9 +39,14 @@
   --live-bg: #f0fdf4;
   --live-line: #bbf7d0;
   --live-ink: #166534;
+  --gh-0: #ebedf0;
+  --gh-1: #d4d4d8;
+  --gh-2: #a1a1aa;
+  --gh-3: #52525b;
+  --gh-4: #18181b;
   --pat-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23141416' stroke-opacity='.048' stroke-width='1'%3E%3Cpath d='M-10 35C20 10 50 60 80 35s50-25 70 0'/%3E%3Cpath d='M-10 105C25 80 55 130 90 105s45-25 60 0'/%3E%3Cpath d='M35-10C10 25 60 55 35 90s-25 45 0 60'/%3E%3Ccircle cx='104' cy='64' r='16'/%3E%3Cpath d='M92 18c8-6 18-6 26 0'/%3E%3C/g%3E%3C/svg%3E");
-  --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, Cambria, serif;
-  --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
 }
 
@@ -39,6 +68,11 @@ html[data-theme='dark'] {
   --live-bg: #13261d;
   --live-line: #26543d;
   --live-ink: #86efac;
+  --gh-0: #272a30;
+  --gh-1: #3b404b;
+  --gh-2: #626978;
+  --gh-3: #9aa2b2;
+  --gh-4: #e2e4e9;
   --pat-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23e2e4e9' stroke-opacity='.048' stroke-width='1'%3E%3Cpath d='M-10 35C20 10 50 60 80 35s50-25 70 0'/%3E%3Cpath d='M-10 105C25 80 55 130 90 105s45-25 60 0'/%3E%3Cpath d='M35-10C10 25 60 55 35 90s-25 45 0 60'/%3E%3Ccircle cx='104' cy='64' r='16'/%3E%3Cpath d='M92 18c8-6 18-6 26 0'/%3E%3C/g%3E%3C/svg%3E");
 }
 
@@ -268,10 +302,10 @@ header.hero {
 h1 {
   margin: 0;
   font-family: var(--serif);
-  font-size: clamp(2.15rem, 5.2vw, 2.75rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.04;
+  font-size: clamp(2.55rem, 6vw, 3.25rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
 }
 
 .page-head {
@@ -281,7 +315,7 @@ h1 {
 }
 
 .page-head h1 {
-  font-size: clamp(1.75rem, 4vw, 2.15rem);
+  font-size: clamp(2rem, 4.5vw, 2.55rem);
   margin-bottom: 6px;
 }
 
@@ -838,13 +872,146 @@ h2 {
 }
 
 .tech-pill {
-  font: 500 0.76rem var(--sans);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 500 0.75rem var(--sans);
   color: var(--ink-2);
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 5px;
   padding: 2px 7px;
   line-height: 1.45;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+
+.tech-pill:hover {
+  border-color: var(--line-hover);
+  color: var(--ink);
+}
+
+.tech-pill svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.tech-pill:hover svg {
+  color: var(--ink);
+}
+
+/* ── GitHub Contribution Heatmap (0 KB JS) ──────────────────────────── */
+.gh-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gh-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+}
+
+.gh-link {
+  font: 500 0.78rem var(--mono);
+}
+
+.gh-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
+
+.gh-svg {
+  display: block;
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+}
+
+.gh-l0 { fill: var(--gh-0); background: var(--gh-0); }
+.gh-l1 { fill: var(--gh-1); background: var(--gh-1); }
+.gh-l2 { fill: var(--gh-2); background: var(--gh-2); }
+.gh-l3 { fill: var(--gh-3); background: var(--gh-3); }
+.gh-l4 { fill: var(--gh-4); background: var(--gh-4); }
+
+.gh-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.gh-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 500 0.7rem var(--mono);
+  color: var(--muted);
+}
+
+.gh-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+/* ── Production Ecosystem & Infra Strip ─────────────────────────────── */
+.eco-arch {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font: 500 0.74rem var(--mono);
+  color: var(--muted);
+}
+
+.eco-flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.eco-node {
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink-2);
+}
+
+.colophon {
+  font: 400 0.72rem var(--mono);
+  color: var(--muted);
+}
+
+.colophon a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.colophon a:hover {
+  color: var(--ink);
 }
 
 .uses-note {

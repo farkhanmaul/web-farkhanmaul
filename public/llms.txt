@@ -1,0 +1,43 @@
+# M. Farkhan Maulana (Farkhan / farkhanmaul)
+
+> Software Engineer, Tech–Business Hybrid, and Fintech IT Operations professional based in Jakarta, Indonesia. Nearly 4 years of experience across enterprise banking microservices, monolithic e-procurement systems, HRIS backend APIs, fintech lending operations, and AI-assisted multi-agent development workflows.
+
+## Canonical Identity
+- Full Name: Muhammad Farkhan Maulana (M. Farkhan Maulana)
+- Preferred Name: Farkhan
+- Handle: farkhanmaul
+- Location: Jakarta, Indonesia
+- Email: hello@farkhanmaul.id
+- Website: https://farkhanmaul.id/
+
+## Site Map
+- [Home / CV](https://farkhanmaul.id/): Professional experience, education, training programs, volunteering, GitHub activity, and production ecosystem.
+- [Projects](https://farkhanmaul.id/projects/): Selected public GitHub repositories with expandable README summaries.
+- [Uses](https://farkhanmaul.id/uses/): Core languages, frameworks, databases, cloud platforms, and operational tools.
+- [Now](https://farkhanmaul.id/now/): Live snapshot of active engineering builds and current day-to-day focus.
+
+## Career Timeline
+- **PT. Kreditku Teknologi Indonesia (Kredinesia)** — IT Operations (Apr 2026 – Present, Jakarta): Weekly SLIK H+3 settlement reporting (400–1,000 records/week), lending portfolio KPIs (TKB, outstanding loans), borrower operations, MySQL 8.0 & Metabase reconciliation, and ISO compliance/audit support.
+- **PT. Mitra Mandiri Informatika** — Full Stack Developer (Jul 2025 – Apr 2026, Jakarta): Enterprise e-Procurement system across multiple corporate clients; Change Request impact analysis on a 1,000+ table monolith; Java, Spring Boot, Angular/AngularJS, SQL Server, PostgreSQL, SIT/UAT release support.
+- **PT. Bank Negara Indonesia (Persero) Tbk.** — Full Stack Engineer & Application Developer (Nov 2024 – Aug 2025, Jakarta): Retail Productive Banking (RDL Division); Spring Boot REST APIs over Oracle DB & PostgreSQL, stored procedures, Griya/Fleksi frontend improvements, eForm CC diagrams, Agile Scrum, Jira, Swagger, Docker.
+- **PT. Elang Mahkota Teknologi Tbk (EMTEK) — placed at PT Abhimata Citra Abadi** — Software Developer Intern (Aug 2023 – Dec 2023, Jakarta): Built 40+ HRIS REST API endpoints using Node.js, Express.js, MySQL (attendance, room booking, claims, leave, OTP auth).
+
+## Education & Programs
+- Universitas Ahmad Dahlan — B.Sc. Computer Science, Informatics (2020–2024, GPA 3.88/4.00 Cumlaude).
+- Bangkit Academy by Google, Tokopedia, Gojek & Traveloka — Cloud Computing Cohort (2023, Freshcan Capstone backend on GCP).
+- Universitas Muhammadiyah Magelang — KMMI Cyber Security (2021, Grade 90.0/100).
+
+## Live Ecosystem & Infrastructure
+- https://farkhanmaul.id — Personal site (Astro 7 static SSG, 0 KB external JS, self-hosted WOFF2, Cloudflare Pages, Lighthouse 100/100/100/100).
+- https://cpns.farkhanmaul.id — SKD CASN practice dashboard (40 sets, 4,400 TWK/TIU/TKP questions, 2-way sync with Telegram bot @tofarkhanbot via Cloudflare Tunnel & SQLite).
+- https://status.farkhanmaul.id — Public uptime monitoring redirect (UptimeRobot).
+- http://uratnadi.id — GymLog static training & body composition dashboard.
+
+## Verified Profiles
+- LinkedIn: https://www.linkedin.com/in/farkhanmaul/
+- GitHub: https://github.com/farkhanmaul
+- Google Developers: https://g.dev/farkhanmaul
+- Google Cloud Skills: https://www.skills.google/public_profiles/85bd4c2d-51a7-42f9-998f-ac8d889127b8
+- Telegram: https://t.me/farkhanmaul
+- X: https://x.com/farkhanmaul
+- Instagram: https://www.instagram.com/farkhanmaul/

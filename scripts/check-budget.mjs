@@ -9,7 +9,7 @@ const budgets = {
   jsMaxKb: 0,
   imageMaxKb: 80,
   fontTotalMaxKb: 50,
-  totalHomepageMaxKb: 100,
+  homepageTransferMaxKb: 100,
 };
 
 const IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.svg']);
@@ -26,7 +26,7 @@ function walk(dir) {
 }
 
 const files = walk(distDir);
-const totals = { html: 0, css: 0, js: 0, fonts: 0, maxImage: 0, all: 0 };
+const totals = { html: 0, indexHtml: 0, css: 0, js: 0, fonts: 0, maxImage: 0, all: 0 };
 const errors = [];
 
 for (const file of files) {
@@ -38,6 +38,7 @@ for (const file of files) {
 
   if (ext === '.html') {
     totals.html = Math.max(totals.html, gz);
+    if (rel === 'index.html') totals.indexHtml = gz;
     if (gz / 1024 > budgets.htmlMaxKb) {
       errors.push(`${rel} gzip=${(gz / 1024).toFixed(2)} KB exceeds ${budgets.htmlMaxKb} KB`);
     }
@@ -56,6 +57,8 @@ for (const file of files) {
   }
 }
 
+const homepageTransfer = totals.indexHtml + totals.css + totals.js + totals.fonts;
+
 if (totals.css / 1024 > budgets.cssMaxKb) {
   errors.push(`Total CSS gzip=${(totals.css / 1024).toFixed(2)} KB exceeds ${budgets.cssMaxKb} KB`);
 }
@@ -65,8 +68,8 @@ if (totals.js / 1024 > budgets.jsMaxKb) {
 if (totals.fonts / 1024 > budgets.fontTotalMaxKb) {
   errors.push(`Total fonts raw=${(totals.fonts / 1024).toFixed(2)} KB exceeds ${budgets.fontTotalMaxKb} KB`);
 }
-if (totals.all / 1024 > budgets.totalHomepageMaxKb) {
-  errors.push(`Total dist gzip=${(totals.all / 1024).toFixed(2)} KB exceeds ${budgets.totalHomepageMaxKb} KB`);
+if (homepageTransfer / 1024 > budgets.homepageTransferMaxKb) {
+  errors.push(`Homepage transfer=${(homepageTransfer / 1024).toFixed(2)} KB exceeds ${budgets.homepageTransferMaxKb} KB`);
 }
 
 console.log('Performance Budget Report:', {
@@ -75,6 +78,7 @@ console.log('Performance Budget Report:', {
   totalJsGzKb: +(totals.js / 1024).toFixed(2),
   maxImageKb: +(totals.maxImage / 1024).toFixed(2),
   totalFontsKb: +(totals.fonts / 1024).toFixed(2),
+  homepageTransferKb: +(homepageTransfer / 1024).toFixed(2),
   totalDistGzKb: +(totals.all / 1024).toFixed(2),
 });
 

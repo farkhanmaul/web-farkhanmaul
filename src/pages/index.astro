@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GitHubActivity from '../components/GitHubActivity.astro';
 
 const canonical = new URL('/', Astro.site).toString();
 
@@ -274,6 +275,33 @@ const leadership = [
   },
 ];
 
+const ecosystem = [
+  {
+    host: 'cpns.farkhanmaul.id',
+    url: 'https://cpns.farkhanmaul.id/',
+    tag: 'Web App + Bot',
+    desc: 'SKD CASN practice dashboard (4,400 questions, 40 sets) synced 2-way with @tofarkhanbot via Cloudflare Tunnel & SQLite.',
+  },
+  {
+    host: 'status.farkhanmaul.id',
+    url: 'https://status.farkhanmaul.id/',
+    tag: 'Monitoring',
+    desc: 'Public uptime & availability status page backed by UptimeRobot with edge HSTS enforcement.',
+  },
+  {
+    host: 'uratnadi.id',
+    url: 'http://uratnadi.id/',
+    tag: 'Fitness',
+    desc: 'GymLog static training dashboard, body composition tracker, and normalized workout data contract.',
+  },
+  {
+    host: '@tofarkhanbot',
+    url: 'https://t.me/tofarkhanbot',
+    tag: 'Telegram Bot',
+    desc: 'Multi-user SKD quiz bot with timed CAT sprints, AI Tutor caching, and Telegram Mini App auth.',
+  },
+];
+
 const socialLinks = [
   {
     label: 'Email',
@@ -396,6 +424,46 @@ const socialLinks = [
         </article>
       ))}
     </div>
+  </section>
+
+  <section id="ecosystem" aria-labelledby="ecosystem-heading">
+    <div class="section-head">
+      <h2 id="ecosystem-heading">Ecosystem &amp; Infra</h2>
+      <span class="section-count">{ecosystem.length} live services</span>
+    </div>
+    <ul class="card-grid">
+      {ecosystem.map((site) => (
+        <li class="card">
+          <div class="card-title">
+            <a class="ext-link" href={site.url} target="_blank" rel="noopener noreferrer">{site.host}</a>
+          </div>
+          <p class="card-desc">{site.desc}</p>
+          <div class="card-foot">
+            <span class="mono-meta">{site.tag}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div class="eco-arch">
+      <div class="eco-flow">
+        <span class="eco-node">GitHub CI</span>
+        <span aria-hidden="true">→</span>
+        <span class="eco-node">Cloudflare Pages</span>
+        <span aria-hidden="true">+</span>
+        <span class="eco-node">CF Tunnel</span>
+        <span aria-hidden="true">↔</span>
+        <span class="eco-node">Linux VPS (SQLite · Bot)</span>
+      </div>
+      <span>DNSSEC · TLS 1.3 · Rp 0 Edge</span>
+    </div>
+  </section>
+
+  <section id="github" aria-labelledby="github-heading">
+    <div class="section-head">
+      <h2 id="github-heading">On GitHub</h2>
+      <span class="section-count">52-week graph</span>
+    </div>
+    <GitHubActivity />
   </section>
 
   <section id="courses" aria-labelledby="courses-heading">

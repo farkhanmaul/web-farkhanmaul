@@ -38,6 +38,8 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={canonical} />
 
     <meta property="og:type" content={ogType} />
@@ -107,8 +109,9 @@ const themeScript = `!function(){var d=document.documentElement,k="fm-theme",s;t
           <a href="https://x.com/farkhanmaul" target="_blank" rel="noopener noreferrer">X</a>
           <a href="/farkhanmaul.vcf" download="Farkhan-Maulana.vcf">Save vCard</a>
           <a href="/qr.svg" target="_blank" rel="noopener noreferrer">QR Code</a>
+          <a href="/llms.txt">llms.txt</a>
         </div>
-        <span>© 2026 M. Farkhan Maulana</span>
+        <span class="colophon">© 2026 M. Farkhan Maulana · Astro 7 · 0 KB JS · Cloudflare Edge</span>
       </footer>
     </main>
   </body>
